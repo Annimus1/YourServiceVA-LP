@@ -527,6 +527,109 @@ const errorClass =
           </p>
         </div>
 
+        <div class="flex flex-col gap-2">
+          <label for="careers-vocaroo" class={labelClass}>
+            Intro audio — Vocaroo link <span class="text-[#FF6B4A]">*</span>
+          </label>
+          <p class="text-xs md:text-sm font-medium text-gray-400">
+            Record a short self-introduction or a role play with a script. Paste your public
+            Vocaroo link here.
+          </p>
+          <input
+            type="url"
+            id="careers-vocaroo"
+            name="vocaroo_url"
+            data-quiz-required="1"
+            placeholder="https://voca.ro/..."
+            class={inputClass}
+          />
+
+          <details class="rounded-xl border border-gray-200/80 bg-[#FAF8F5] p-4">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-3 text-sm md:text-base font-black uppercase tracking-wide text-brand-green">
+              <span>How to record your audio on Vocaroo</span>
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke-width="2"
+                stroke="currentColor"
+                class="accordion-chevron h-4 w-4 shrink-0 transition-transform duration-200"
+              >
+                <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5"
+                ></path>
+              </svg>
+            </summary>
+            <div class="mt-4 grid grid-cols-1 gap-4 text-sm md:grid-cols-2 md:gap-6 md:text-base font-medium text-gray-600">
+              <div class="flex flex-col gap-3 rounded-xl border border-gray-200/80 bg-white p-4">
+                <h4 class="text-sm md:text-base font-black uppercase tracking-wide text-brand-blue">
+                  Record a new audio
+                </h4>
+                <p>
+                  You can record either a <strong>self-introduction / presentation</strong> or a
+                  <strong>role play</strong> using a short script.
+                </p>
+                <ol class="flex list-decimal flex-col gap-2 pl-5">
+                  <li>
+                    Open
+                    <a
+                      href="https://vocaroo.com/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="font-bold text-brand-blue underline decoration-brand-green decoration-2 underline-offset-2 hover:text-brand-green"
+                    >
+                      vocaroo.com
+                    </a>
+                    in your browser.
+                  </li>
+                  <li>Click the microphone button and allow microphone access.</li>
+                  <li>
+                    Record your introduction or role play. Keep it clear and natural (1–2 minutes
+                    recommended).
+                  </li>
+                  <li>Click <strong>Stop</strong>, then <strong>Save &amp; share</strong>.</li>
+                  <li>
+                    Copy the link (e.g. <span class="font-bold">https://voca.ro/...</span>) and paste
+                    it in the field above.
+                  </li>
+                </ol>
+              </div>
+
+              <div class="flex flex-col gap-3 rounded-xl border border-gray-200/80 bg-white p-4">
+                <h4 class="text-sm md:text-base font-black uppercase tracking-wide text-brand-blue">
+                  Upload an existing audio
+                </h4>
+                <p>
+                  Already have a recording? Upload your audio file to Vocaroo and share the link.
+                </p>
+                <ol class="flex list-decimal flex-col gap-2 pl-5">
+                  <li>
+                    Open
+                    <a
+                      href="https://vocaroo.com/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="font-bold text-brand-blue underline decoration-brand-green decoration-2 underline-offset-2 hover:text-brand-green"
+                    >
+                      vocaroo.com
+                    </a>
+                    in your browser.
+                  </li>
+                  <li>
+                    Click the <strong>Upload</strong> button at the top-left of the page and select
+                    your audio file (e.g. MP3, M4A, or WAV).
+                  </li>
+                  <li>Wait for the upload to finish and play it back to confirm it sounds correct.</li>
+                  <li>Click <strong>Save &amp; share</strong>.</li>
+                  <li>
+                    Copy the link (e.g. <span class="font-bold">https://voca.ro/...</span>) and paste
+                    it in the field above.
+                  </li>
+                </ol>
+              </div>
+            </div>
+          </details>
+        </div>
+
         <p class={errorClass} data-quiz-error="5"></p>
       </div>
 
@@ -687,11 +790,11 @@ const errorClass =
               min="0"
               step="1"
               inputmode="numeric"
-              placeholder="e.g. 1200"
+              placeholder="e.g. 500"
               class={inputClass}
             />
             <div
-              class="flex min-h-[46px] items-center justify-center rounded-xl border border-gray-200/80 bg-[#FAF8F5] px-4 py-3 text-base font-black text-[#3d1d0e] md:min-h-[54px] md:px-5 md:py-4 md:text-lg"
+              class="flex min-h-11.5 items-center justify-center rounded-xl border border-gray-200/80 bg-[#FAF8F5] px-4 py-3 text-base font-black text-[#3d1d0e] md:min-h-[54px] md:px-5 md:py-4 md:text-lg"
               aria-label="Currency: USD"
             >
               USD
@@ -787,7 +890,7 @@ const errorClass =
     </div>
     <h3 class="text-2xl font-black tracking-tight text-gray-950">Application received!</h3>
     <p class="text-sm font-medium leading-relaxed text-gray-500">
-      Thanks for completing the quiz. Your answers were printed to the console for review. Our team will be in touch.
+      Thanks for completing the quiz. Your application has been sent. Our team will be in touch.
     </p>
     <button
       type="button"
@@ -804,15 +907,37 @@ const errorClass =
   #careers-quiz-form textarea {
     will-change: transform, border-color;
   }
+
+  #careers-quiz-form details > summary::-webkit-details-marker {
+    display: none;
+  }
+
+  #careers-quiz-form details[open] .accordion-chevron {
+    transform: rotate(180deg);
+  }
 </style>
 
 <script>
+  const CAREERS_ENDPOINT =
+    "https://n8n-n8n.tfpyme.easypanel.host/webhook/7c42b0f2-3490-48fc-81fd-20cc6131a042";
+
+  const readFileAsBase64 = (file: File): Promise<string> =>
+    new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => {
+        const result = reader.result as string;
+        resolve(result.split(",")[1] || "");
+      };
+      reader.onerror = () => reject(reader.error ?? new Error("File read error"));
+      reader.readAsDataURL(file);
+    });
+
   const STEP_LABELS: Record<number, string> = {
     1: "Basic details",
     2: "Location & contact",
     3: "Role & context",
     4: "Profile & experience",
-    5: "CV & portfolio",
+    5: "CV & audio",
     6: "Interview",
     7: "Practical assessment",
     8: "Practical assessment II",
@@ -875,11 +1000,12 @@ const errorClass =
       ],
     },
     {
-      title: "CV & portfolio",
+      title: "CV & audio",
       step: 5,
       fields: [
         { name: "cv_file", label: "CV / resume", type: "file" },
         { name: "portfolio_url", label: "External link" },
+        { name: "vocaroo_url", label: "Audio link (Vocaroo)" },
       ],
     },
     {
@@ -1237,6 +1363,21 @@ const errorClass =
           setError(step, "The CV file must be 5MB or smaller.");
           return false;
         }
+        const vocarooInput = form.querySelector<HTMLInputElement>('[name="vocaroo_url"]');
+        const vocaroo = (vocarooInput?.value || "").trim();
+        try {
+          const parsed = new URL(vocaroo);
+          const host = parsed.hostname.replace(/^www\./, "");
+          if (host !== "vocaroo.com" && host !== "voca.ro") {
+            vocarooInput?.focus();
+            setError(step, "Please paste a Vocaroo link (voca.ro or vocaroo.com).");
+            return false;
+          }
+        } catch {
+          vocarooInput?.focus();
+          setError(step, "Enter a valid Vocaroo link starting with https://");
+          return false;
+        }
       }
 
       if (step === 6) {
@@ -1344,9 +1485,7 @@ const errorClass =
           }
           if (field.type === "file") {
             const file = field.files && field.files[0];
-            payload[name] = file
-              ? { name: file.name, size: file.size, type: file.type }
-              : null;
+            payload[name] = file ? file.name : "";
             return;
           }
         }
@@ -1360,7 +1499,24 @@ const errorClass =
       return payload;
     };
 
-    form.addEventListener("submit", (event) => {
+    const buildRequestBody = async () => {
+      const payload = buildPayload();
+
+      const file = fileInput?.files && fileInput.files[0];
+      if (file && file.size > 0) {
+        try {
+          payload.cv_base64 = await readFileAsBase64(file);
+          payload.cv_mime = file.type || "application/octet-stream";
+          payload.cv_name = file.name;
+        } catch (error) {
+          console.warn("[Careers Quiz] Could not read the CV file:", error);
+        }
+      }
+
+      return payload;
+    };
+
+    form.addEventListener("submit", async (event) => {
       event.preventDefault();
 
       if (currentStep !== totalSteps) {
@@ -1368,13 +1524,53 @@ const errorClass =
         return;
       }
 
-      const payload = buildPayload();
-      console.groupCollapsed("[Careers Quiz] Application submitted");
-      console.log(payload);
-      console.table(payload);
-      console.groupEnd();
+      if (submitBtn.disabled) return;
 
-      showCareersPopup("careers-popup-success");
+      const originalBtnText = submitBtn.textContent || "Submit application";
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Submitting...";
+      submitBtn.classList.add("opacity-70", "cursor-not-allowed");
+      clearError(totalSteps);
+
+      try {
+        const payload = await buildRequestBody();
+        const response = await fetch(CAREERS_ENDPOINT, {
+          method: "POST",
+          headers: {
+            "Content-Type": "text/plain",
+          },
+          body: JSON.stringify(payload),
+        });
+
+        if (!response.ok) {
+          let message = `Server responded with ${response.status}`;
+          try {
+            const data = await response.json();
+            if (data && data.message) message = data.message;
+          } catch {
+            // n8n webhook may return an empty body on error
+          }
+          throw new Error(message);
+        }
+
+        showCareersPopup("careers-popup-success");
+        form.reset();
+        updateCounters();
+        toggleAvailability();
+        if (fileNameText) {
+          fileNameText.textContent = "Click to upload or drag & drop";
+          fileNameText.classList.remove("text-brand-green");
+          fileNameText.classList.add("text-[#3d1d0e]");
+        }
+        showStep(1, false);
+      } catch (error) {
+        console.error("[Careers Quiz] Submit error:", error);
+        setError(totalSteps, "We couldn't submit your application. Please try again.");
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = originalBtnText;
+        submitBtn.classList.remove("opacity-70", "cursor-not-allowed");
+      }
     });
 
     const timezoneInput = document.getElementById("careers-timezone") as HTMLInputElement;
