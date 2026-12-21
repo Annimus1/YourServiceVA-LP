@@ -26,6 +26,10 @@ const heroData: heroDataType = Astro.props.heroData || {
     {/* COLUMNA IZQUIERDA: Añadida clase 'animate-fade-up' */}
     <div class="lg:col-span-7 flex flex-col gap-6 md:gap-8 order-2 lg:order-1 text-left animate-fade-up">
       
+      <span class="inline-flex w-fit items-center rounded-full bg-brand-green/15 px-3 py-1 text-xs md:text-sm font-bold text-[#4a5712]">
+        Risk-free 1-Day Trial available
+      </span>
+
       <h1 class="text-[50px] sm:text-5xl md:text-6xl font-extrabold text-[#3d1d0e] tracking-tight leading-tight">
         {heroData.titleA} <br class="hidden sm:inline"/> {heroData.titleB}
       </h1>
@@ -49,31 +53,26 @@ const heroData: heroDataType = Astro.props.heroData || {
         </div>
       )}
 
-      <div class="flex flex-col sm:flex-row items-center gap-4 mt-2 delay-2">
-        <a href={heroData.btn?.link || "#contact"} class="w-full sm:w-auto inline-flex items-center justify-center rounded-xl bg-brand-blue px-8 py-4 text-base font-bold text-white shadow-lg hover:bg-brand-green/90 transition-all transform active:scale-98 cursor-pointer">
-          {heroData.btn?.text || "Get your one day trial"}
+      <div class="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6 mt-2 delay-2">
+        <a href={heroData.btn?.link || "#contact"} class="w-full sm:w-auto inline-flex items-center justify-center rounded-xl bg-brand-blue px-10 py-5 text-base md:text-lg font-bold text-white shadow-lg hover:bg-brand-green/90 transition-all transform active:scale-98 cursor-pointer">
+          {heroData.btn?.text || "Book Your 1-Day Trial →"}
         </a>
-        <a href={ heroData.pricing ? heroData.pricing : '/pricing'} class="w-full sm:w-auto inline-flex items-center justify-center rounded-xl bg-white border-2 border-gray-200 px-8 py-4 text-base font-bold text-brand-blue hover:bg-gray-50 hover:border-gray-300 transition-colors cursor-pointer">
-          Pricing
+        <a href={ heroData.pricing ? heroData.pricing : '/pricing'} class="self-center sm:self-auto text-base md:text-lg font-bold text-brand-blue underline underline-offset-4 hover:text-brand-green transition-colors">
+          View Pricing
         </a>
       </div>
 
-      <div class="w-full rounded-2xl border border-brand-green/20 bg-white/70 px-5 py-4 delay-2">
-        <p class="text-sm md:text-base font-extrabold text-brand-blue">
-          Not sure yet? We have one trial day for you.
-        </p>
-        <ul class="mt-3 flex flex-col sm:flex-row sm:flex-wrap gap-2 sm:gap-4 text-sm md:text-base font-medium text-gray-600">
-          <li class="flex items-center gap-2">
-            <span class="text-brand-green font-bold">✓</span> No card needed
-          </li>
-          <li class="flex items-center gap-2">
-            <span class="text-brand-green font-bold">✓</span> Pick your available day
-          </li>
-          <li class="flex items-center gap-2">
-            <span class="text-brand-green font-bold">✓</span> Don't like it, don't pay
-          </li>
-        </ul>
-      </div>
+      <p class="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs sm:text-sm font-medium text-gray-500 delay-2">
+        <span class="flex items-center gap-1.5">
+          <span class="text-brand-green font-bold">✓ No card needed</span>
+        </span>
+        <span class="flex items-center gap-1.5">
+          <span class="text-brand-green font-bold">✓ Pick your available day</span>
+        </span>
+        <span class="flex items-center gap-1.5">
+          <span class="text-brand-green font-bold">✓ Don't like it, don't pay</span>
+        </span>
+      </p>
 
       <div class="flex flex-wrap items-center gap-6 pt-6 border-t border-gray-200/60 mt-4 delay-3">
         <div class="flex -space-x-3 overflow-hidden">
@@ -90,14 +89,6 @@ const heroData: heroDataType = Astro.props.heroData || {
         </div>
 
         <div class="hidden sm:block h-8 w-px bg-gray-200"></div>
-
-        <!-- <div class="flex items-center gap-4 text-gray-400 font-bold tracking-tight text-sm">
-          <span class="text-gray-500">REVIEWED ON</span>
-          <span class="text-emerald-600 flex items-center gap-1 font-extrabold text-base">
-            <span class="text-xl">★</span> Trustpilot
-          </span>
-          <span class="text-slate-800 font-black text-base tracking-tighter">Clutch</span>
-        </div> -->
       </div>
 
     </div>
