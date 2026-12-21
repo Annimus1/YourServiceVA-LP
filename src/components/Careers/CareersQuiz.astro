@@ -546,6 +546,24 @@ const errorClass =
           </div>
         </div>
 
+        <div class="flex flex-col gap-2">
+          <label for="careers-linkedin" class={labelClass}>
+            LinkedIn profile
+            <span class="font-medium normal-case text-gray-400">(optional)</span>
+          </label>
+          <input
+            type="url"
+            id="careers-linkedin"
+            name="linkedin_url"
+            autocomplete="url"
+            placeholder="https://www.linkedin.com/in/your-profile"
+            class={inputClass}
+          />
+          <p class="text-xs md:text-sm font-medium text-gray-400">
+            Recommended — helps us review your professional background.
+          </p>
+        </div>
+
         <p class={errorClass} data-quiz-error="2"></p>
       </div>
 
@@ -859,8 +877,54 @@ const errorClass =
         <p class={errorClass} data-quiz-error="5"></p>
       </div>
 
-      <!-- Step 6: Interview -->
+      <!-- Step 6: Setup & interview -->
       <div class="quiz-step hidden flex-col gap-5" data-quiz-step="6">
+        <fieldset class="flex flex-col gap-3">
+          <legend class={`${labelClass} mb-1`}>
+            Do you have a backup power source (e.g., UPS, generator, or charged laptop)? <span class="text-[#FF6B4A]">*</span>
+          </legend>
+          <p class="text-xs md:text-sm font-medium text-gray-400">
+            It helps us confirm you can stay online during an outage.
+          </p>
+          <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+            {["Yes", "No"].map((option) => (
+              <label class={cardClass}>
+                <input
+                  type="radio"
+                  name="power_backup"
+                  value={option}
+                  data-quiz-required="1"
+                  class="mt-1 h-4 w-4 shrink-0 cursor-pointer text-brand-blue focus:ring-brand-blue"
+                />
+                <span class="text-base md:text-lg font-bold text-[#3d1d0e]">{option}</span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+
+        <fieldset class="flex flex-col gap-3">
+          <legend class={`${labelClass} mb-1`}>
+            Do you have a backup internet connection (e.g., mobile hotspot or second provider)? <span class="text-[#FF6B4A]">*</span>
+          </legend>
+          <p class="text-xs md:text-sm font-medium text-gray-400">
+            A backup connection keeps you reachable if your primary internet fails.
+          </p>
+          <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+            {["Yes", "No"].map((option) => (
+              <label class={cardClass}>
+                <input
+                  type="radio"
+                  name="internet_backup"
+                  value={option}
+                  data-quiz-required="1"
+                  class="mt-1 h-4 w-4 shrink-0 cursor-pointer text-brand-blue focus:ring-brand-blue"
+                />
+                <span class="text-base md:text-lg font-bold text-[#3d1d0e]">{option}</span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+
         <fieldset class="flex flex-col gap-3">
           <legend class={`${labelClass} mb-1`}>
             Preferred interview modality <span class="text-[#FF6B4A]">*</span>
@@ -1093,7 +1157,7 @@ const errorClass =
     3: "Role & context",
     4: "Profile & experience",
     5: "CV & audio",
-    6: "Interview",
+    6: "Setup & interview",
     7: "Practical assessment",
     8: "Expectations",
     9: "Review & submit",
@@ -1131,6 +1195,7 @@ const errorClass =
         { name: "country", label: "Country" },
         { name: "email", label: "Email" },
         { name: "whatsapp_number", label: "WhatsApp", type: "whatsapp" },
+        { name: "linkedin_url", label: "LinkedIn profile" },
       ],
     },
     {
@@ -1163,9 +1228,11 @@ const errorClass =
       ],
     },
     {
-      title: "Interview",
+      title: "Setup & interview",
       step: 6,
       fields: [
+        { name: "power_backup", label: "Backup power source", type: "radio" },
+        { name: "internet_backup", label: "Backup internet connection", type: "radio" },
         { name: "interview_modality", label: "Preferred modality", type: "radio" },
         { name: "availability", label: "Time availability" },
       ],
