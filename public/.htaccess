@@ -27,6 +27,11 @@ RewriteRule ^tag(?:/.*)?$ https://www.yourserviceva.com/blog/ [R=301,L,NC]
 RewriteRule ^privacy-policy/?$ https://www.yourserviceva.com/privacy/ [R=301,L,NC]
 RewriteRule ^services/predictive-dialer-software/?$ https://matedial.com/ [R=301,L,NC]
 
+# Removed internal pages (410 Gone)
+RewriteRule ^login/?$ - [G,L]
+RewriteRule ^dashboard/?$ - [G,L]
+RewriteRule ^bestFit/?$ - [G,L]
+
 # Canonical domain and HTTPS
 RewriteCond %{HTTP_HOST} !^www\.yourserviceva\.com$ [NC,OR]
 RewriteCond %{HTTPS} !=on
