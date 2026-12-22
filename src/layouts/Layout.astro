@@ -12,6 +12,7 @@ const description =
   Astro.props.description ||
   "Your Service VA provides trained, vetted virtual assistants for admin, sales, customer support, lead generation, and operational outsourcing.";
 const canonical = canonicalUrl(Astro.url.pathname);
+const ga4Id = import.meta.env.PUBLIC_GA4_ID;
 const schemas = Astro.props.schema
   ? Array.isArray(Astro.props.schema)
     ? Astro.props.schema
@@ -27,6 +28,21 @@ const schemas = Astro.props.schema
     <link rel="icon" href="/favicon.png" />
     <meta name="generator" content={Astro.generator} />
     <link rel="canonical" href={canonical} />
+    {ga4Id && (
+      <>
+        <script
+          is:inline
+          async
+          src={`https://www.googletagmanager.com/gtag/js?id=${ga4Id}`}
+        />
+        <script is:inline define:vars={{ ga4Id }}>
+          window.dataLayer = window.dataLayer || [];
+          function gtag(){dataLayer.push(arguments);}
+          gtag('js', new Date());
+          gtag('config', ga4Id);
+        </script>
+      </>
+    )}
     <meta name="description" content={description} />
     {Astro.props.preloadImage && (
       <link rel="preload" as="image" href={Astro.props.preloadImage} type="image/webp" fetchpriority="high" />
