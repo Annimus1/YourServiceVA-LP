@@ -1,5 +1,6 @@
 ---
 import HeaderItem from './HeaderItem.astro';
+import { canonicalUrl } from '../../lib/site';
 
 const dropdowns = [
   {
@@ -46,7 +47,7 @@ const simpleLinks = [
 <header class="relative top-0 z-50 w-full bg-[#FAF8F5] border-b border-gray-100 px-6">
   <div class="mx-auto flex max-w-7xl items-center justify-between">
     
-    <a href="/" class="flex items-center group transition-transform active:scale-98 py-4">
+    <a href={canonicalUrl("/")} class="flex items-center group transition-transform active:scale-98 py-4">
       <img src="/img/Logo.png" alt="Your Service VA Logo" class="h-16 md:h-20 w-auto object-contain" />
     </a>
 
@@ -56,12 +57,12 @@ const simpleLinks = [
       ))}
 
       {simpleLinks.map((link) => (
-        <a href={link.url} class="text-brand-blue font-medium text-md lg:text-xl hover:text-brand-green transition-colors py-4">{link.name}</a>
+        <a href={canonicalUrl(link.url)} class="text-brand-blue font-medium text-md lg:text-xl hover:text-brand-green transition-colors py-4">{link.name}</a>
       ))}
     </nav>
 
     <div class="flex items-center gap-4 py-4">
-      <a href="/contact" class="hidden sm:inline-flex items-center justify-center rounded-xl bg-brand-blue px-6 py-3 text-sm font-semibold text-white shadow-md hover:bg-brand-green/90 transition-all cursor-pointer active:scale-98">
+      <a href={canonicalUrl("/contact")} class="hidden sm:inline-flex items-center justify-center rounded-xl bg-brand-blue px-6 py-3 text-sm font-semibold text-white shadow-md hover:bg-brand-green/90 transition-all cursor-pointer active:scale-98">
         Book 1-Day Trial
       </a>
 
@@ -91,7 +92,7 @@ const simpleLinks = [
           
           <div class="hidden flex-col bg-gray-50/60 rounded-xl mt-1 px-4 py-2 gap-1 mobile-sub-menu">
             {dropdown.subItems.map((item) => (
-              <a href={item.url} class="block py-2 text-sm text-gray-700 hover:text-brand-green font-medium">
+              <a href={canonicalUrl(item.url)} class="block py-2 text-sm text-gray-700 hover:text-brand-green font-medium">
                 {item.name}
               </a>
             ))}
@@ -100,10 +101,10 @@ const simpleLinks = [
       ))}
 
       {simpleLinks.map((link) => (
-        <a href={link.url} class="py-3 border-b border-gray-100/80 hover:text-brand-green">{link.name}</a>
+        <a href={canonicalUrl(link.url)} class="py-3 border-b border-gray-100/80 hover:text-brand-green">{link.name}</a>
       ))}
       
-      <a href="/contact" class="sm:hidden mt-4 w-full inline-flex items-center justify-center rounded-xl bg-brand-blue py-3 text-sm font-semibold text-white shadow-sm">
+      <a href={canonicalUrl("/contact")} class="sm:hidden mt-4 w-full inline-flex items-center justify-center rounded-xl bg-brand-blue py-3 text-sm font-semibold text-white shadow-sm">
         Book 1-Day Trial
       </a>
     </nav>
