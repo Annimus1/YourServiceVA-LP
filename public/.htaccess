@@ -1,9 +1,36 @@
 RewriteEngine On
 
 # Legacy WordPress and retired page redirects
+# Legacy blog UUID URLs
+RewriteRule ^blog/c1a3b906-125a-49a3-afa4-69c34dd8950d/?$ https://www.yourserviceva.com/blog/real-estate-isa-lead-conversion/ [R=301,L,NC]
+RewriteRule ^blog/e492f821-385b-4c22-bfa1-11c24dd950fd/?$ https://www.yourserviceva.com/blog/fintech-outbound-compliance-objections/ [R=301,L,NC]
+RewriteRule ^blog/d109b616-491a-4293-8cf4-77e23bb895ee/?$ https://www.yourserviceva.com/blog/solar-sales-scripting-first-10-seconds/ [R=301,L,NC]
+RewriteRule ^blog/f821c8b8-895c-4da4-8b1e-2de18ef89516/?$ https://www.yourserviceva.com/blog/b2b-saas-prospecting-multi-channel-outreach/ [R=301,L,NC]
+RewriteRule ^blog/a012d3a6-125a-4ea1-b2a3-89d34dd96044/?$ https://www.yourserviceva.com/blog/healthcare-staffing-outbound-clinical-talent/ [R=301,L,NC]
+RewriteRule ^blog/7822b606-582c-4fb2-a1f9-99d24cc950dd/?$ https://www.yourserviceva.com/blog/data-scraping-b2b-investor-lists/ [R=301,L,NC]
+RewriteRule ^blog/b109a612-901a-4392-8bf1-44e13cc950de/?$ https://www.yourserviceva.com/blog/geotargeting-homeowners-solar-gains/ [R=301,L,NC]
+RewriteRule ^blog/f492c8b8-095a-4da4-8b1e-2de24ff89517/?$ https://www.yourserviceva.com/blog/real-estate-skip-tracing-off-market-sellers/ [R=301,L,NC]
+RewriteRule ^blog/c31a4717-385b-4c22-bfa1-11c24dd950fd/?$ https://www.yourserviceva.com/blog/class-action-mass-tort-claimant-leads/ [R=301,L,NC]
+RewriteRule ^blog/e9012d36-491a-4293-8cf4-77e23bb895ff/?$ https://www.yourserviceva.com/blog/b2b-enterprise-it-contracts-technographic-filters/ [R=301,L,NC]
+RewriteRule ^blog/8109b616-125a-4ea1-b2a3-89d34dd96045/?$ https://www.yourserviceva.com/blog/predictive-dialer-multi-line-ratios/ [R=301,L,NC]
+RewriteRule ^blog/d194a2b7-582c-4fb2-a1f9-99d24cc950dd/?$ https://www.yourserviceva.com/blog/preventing-spam-labels-solar-dials/ [R=301,L,NC]
+RewriteRule ^blog/f109c8b8-095a-4da4-8b1e-2de24ff89518/?$ https://www.yourserviceva.com/blog/debt-collection-dialer-setups-compliance/ [R=301,L,NC]
+RewriteRule ^blog/31a4a717-385b-4c22-bfa1-11c24dd950fe/?$ https://www.yourserviceva.com/blog/commercial-property-cold-calling-funnels/ [R=301,L,NC]
+RewriteRule ^blog/e9012a61-901a-4392-8bf1-44e13cc950ff/?$ https://www.yourserviceva.com/blog/medical-outbound-recall-automated-dialing/ [R=301,L,NC]
+RewriteRule ^blog/2822d3a6-895c-4da4-8b1e-2de28ef89516/?$ https://www.yourserviceva.com/blog/rapid-legal-intake-first-5-minutes/ [R=301,L,NC]
+RewriteRule ^blog/61a4b616-125a-4ea1-b2a3-89d34dd96046/?$ https://www.yourserviceva.com/blog/urgent-care-patient-intake-remote-specialists/ [R=301,L,NC]
+RewriteRule ^blog/e90122b7-582c-4fb2-a1f9-99d24cc950dd/?$ https://www.yourserviceva.com/blog/small-business-lending-intake-blueprint/ [R=301,L,NC]
+RewriteRule ^blog/8109a717-385b-4c22-bfa1-11c24dd950ff/?$ https://www.yourserviceva.com/blog/commercial-tenant-applications-reit/ [R=301,L,NC]
+RewriteRule ^blog/d194d3a6-491a-4293-8cf4-77e23bb895gg/?$ https://www.yourserviceva.com/blog/homeowner-roof-prequalification-solar-intake/ [R=301,L,NC]
+
 RewriteRule ^tag(?:/.*)?$ https://www.yourserviceva.com/blog/ [R=301,L,NC]
 RewriteRule ^privacy-policy/?$ https://www.yourserviceva.com/privacy/ [R=301,L,NC]
 RewriteRule ^services/predictive-dialer-software/?$ https://matedial.com/ [R=301,L,NC]
+
+# Removed internal pages (410 Gone)
+RewriteRule ^login/?$ - [G,L]
+RewriteRule ^dashboard/?$ - [G,L]
+RewriteRule ^bestFit/?$ - [G,L]
 
 # Canonical domain and HTTPS
 RewriteCond %{HTTP_HOST} !^www\.yourserviceva\.com$ [NC,OR]
