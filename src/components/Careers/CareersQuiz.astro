@@ -611,16 +611,19 @@ const errorClass =
 
         <div id="careers-role-other-wrapper" class="hidden flex-col gap-2">
           <label for="careers-role-other" class={labelClass}>
-            Other role <span class="text-[#FF6B4A]">*</span>
+            What other positions would you be interested in? <span class="text-[#FF6B4A]">*</span>
           </label>
           <input
             type="text"
             id="careers-role-other"
             name="role_interest_other"
             autocomplete="off"
-            placeholder="Type the role you are interested in"
+            placeholder="e.g. Bookkeeper, Dispatcher, Closer"
             class={inputClass}
           />
+          <p class="text-xs md:text-sm font-medium text-gray-400">
+            If more than one, separate them with a comma.
+          </p>
         </div>
 
         <div class="flex flex-col gap-2">
@@ -1250,7 +1253,7 @@ const errorClass =
         { name: "role_interest", label: "Roles of interest", type: "checkbox" },
         {
           name: "role_interest_other",
-          label: "Other role",
+          label: "What other positions would you be interested in?",
           dependsOn: { name: "role_interest", value: "Other" },
         },
         { name: "work_modality", label: "Work modality" },
@@ -1671,7 +1674,7 @@ const errorClass =
         );
         if (otherRoleSelected && !(roleOtherInput?.value || "").trim()) {
           roleOtherInput?.focus();
-          setError(step, "Please type the role you are interested in.");
+          setError(step, "Please enter the other positions you are interested in.");
           return false;
         }
       }
