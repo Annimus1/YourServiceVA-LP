@@ -696,6 +696,66 @@ const errorClass =
           </div>
         </fieldset>
 
+        <fieldset class="flex flex-col gap-3">
+          <legend class={`${labelClass} mb-1`}>
+            Are you a native Spanish speaker? <span class="text-[#FF6B4A]">*</span>
+          </legend>
+          <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+            {
+              ["Yes", "No"].map((option) => (
+                <label class={cardClass}>
+                  <input
+                    type="radio"
+                    name="native_spanish"
+                    value={option}
+                    data-quiz-required="1"
+                    class="mt-1 h-4 w-4 shrink-0 cursor-pointer text-brand-blue focus:ring-brand-blue"
+                  />
+                  <span class="text-base md:text-lg font-bold text-[#3d1d0e]">{option}</span>
+                </label>
+              ))
+            }
+          </div>
+        </fieldset>
+
+        <fieldset class="flex flex-col gap-3">
+          <legend class={`${labelClass} mb-1`}>
+            Can you speak Spanish? <span class="text-[#FF6B4A]">*</span>
+          </legend>
+          <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+            {
+              ["Yes", "No"].map((option) => (
+                <label class={cardClass}>
+                  <input
+                    type="radio"
+                    name="spanish_speaker"
+                    value={option}
+                    data-quiz-required="1"
+                    class="mt-1 h-4 w-4 shrink-0 cursor-pointer text-brand-blue focus:ring-brand-blue"
+                  />
+                  <span class="text-base md:text-lg font-bold text-[#3d1d0e]">{option}</span>
+                </label>
+              ))
+            }
+          </div>
+        </fieldset>
+
+        <div id="careers-spanish-vocaroo-wrapper" class="hidden flex-col gap-2">
+          <label for="careers-spanish-vocaroo" class={labelClass}>
+            Spanish voice note — Vocaroo link <span class="text-[#FF6B4A]">*</span>
+          </label>
+          <p class="text-xs md:text-sm font-medium text-gray-400">
+            Record a short voice note in Spanish and paste your public Vocaroo link here.
+          </p>
+          <input
+            type="url"
+            id="careers-spanish-vocaroo"
+            name="spanish_vocaroo_url"
+            placeholder="https://voca.ro/..."
+            class={inputClass}
+          />
+        </div>
+
         <div class="flex flex-col gap-2">
           <label for="careers-current-role" class={labelClass}>
             Current or most recent company and role <span class="text-[#FF6B4A]">*</span>
@@ -1199,11 +1259,13 @@ const errorClass =
 
   type FieldType = "text" | "radio" | "checkbox" | "file" | "whatsapp" | "compensation";
 
+  type ReviewDependency = { name: string; value: string };
+
   interface ReviewField {
     name: string;
     label: string;
     type?: FieldType;
-    dependsOn?: { name: string; value: string };
+    dependsOn?: ReviewDependency | { anyOf: ReviewDependency[] };
   }
 
   interface ReviewSection {
@@ -1257,6 +1319,18 @@ const errorClass =
       fields: [
         { name: "experience_years", label: "Years of experience" },
         { name: "skill_self_assessment", label: "English Language / key skill", type: "radio" },
+        { name: "native_spanish", label: "Native Spanish speaker", type: "radio" },
+        { name: "spanish_speaker", label: "Can speak Spanish", type: "radio" },
+        {
+          name: "spanish_vocaroo_url",
+          label: "Spanish voice note (Vocaroo)",
+          dependsOn: {
+            anyOf: [
+              { name: "native_spanish", value: "Yes" },
+              { name: "spanish_speaker", value: "Yes" },
+            ],
+          },
+        },
         { name: "current_company_role", label: "Current / most recent role" },
         { name: "currently_working", label: "Currently working", type: "radio" },
         { name: "notice_period", label: "Notice period" },
@@ -1337,6 +1411,14 @@ const errorClass =
     const roleOtherWrapper = document.getElementById("careers-role-other-wrapper") as HTMLElement;
     const roleOtherInput = form.querySelector("#careers-role-other") as HTMLInputElement;
     const roleInterestInputs = form.querySelectorAll<HTMLInputElement>('input[name="role_interest"]');
+    const spanishVocarooWrapper = document.getElementById("careers-spanish-vocaroo-wrapper") as HTMLElement;
+    const spanishVocarooInput = form.querySelector("#careers-spanish-vocaroo") as HTMLInputElement;
+    const spanishFluencyInputs = form.querySelectorAll<HTMLInputElement>(
+      'input[name="native_spanish"], input[name="spanish_speaker"]',
+    );
+    const isSpanishVoiceRequired = () =>
+      form.querySelector<HTMLInputElement>('input[name="native_spanish"]:checked')?.value === "Yes" ||
+      form.querySelector<HTMLInputElement>('input[name="spanish_speaker"]:checked')?.value === "Yes";
     const stepperContainer = document.getElementById("careers-stepper") as HTMLElement;
 
     let currentStep = 1;
@@ -1524,16 +1606,23 @@ const errorClass =
 
         section.fields.forEach((field) => {
           if (field.dependsOn) {
-            const dependencies = Array.from(
-              form.querySelectorAll<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>(
-                `[name="${field.dependsOn.name}"]`,
-              ),
-            );
-            const matches = dependencies.some((dependency) => {
-              if (dependency instanceof HTMLInputElement && (dependency.type === "checkbox" || dependency.type === "radio")) {
-                return dependency.checked && dependency.value === field.dependsOn!.value;
-              }
-              return dependency.value === field.dependsOn!.value;
+            const conditions =
+              "anyOf" in field.dependsOn ? field.dependsOn.anyOf : [field.dependsOn];
+            const matches = conditions.some((condition) => {
+              const dependencies = Array.from(
+                form.querySelectorAll<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>(
+                  `[name="${condition.name}"]`,
+                ),
+              );
+              return dependencies.some((dependency) => {
+                if (
+                  dependency instanceof HTMLInputElement &&
+                  (dependency.type === "checkbox" || dependency.type === "radio")
+                ) {
+                  return dependency.checked && dependency.value === condition.value;
+                }
+                return dependency.value === condition.value;
+              });
             });
             if (!matches) return;
           }
@@ -1670,6 +1759,28 @@ const errorClass =
         }
       }
 
+      if (step === 4 && isSpanishVoiceRequired()) {
+        const spanish = (spanishVocarooInput?.value || "").trim();
+        if (!spanish) {
+          spanishVocarooInput?.focus();
+          setError(step, "Please paste your Spanish voice note Vocaroo link.");
+          return false;
+        }
+        try {
+          const parsed = new URL(spanish);
+          const host = parsed.hostname.replace(/^www\./, "");
+          if (host !== "vocaroo.com" && host !== "voca.ro") {
+            spanishVocarooInput?.focus();
+            setError(step, "Please paste a Vocaroo link (voca.ro or vocaroo.com).");
+            return false;
+          }
+        } catch {
+          spanishVocarooInput?.focus();
+          setError(step, "Enter a valid Vocaroo link starting with https://");
+          return false;
+        }
+      }
+
       if (step === 5) {
         const file = fileInput?.files && fileInput.files[0];
         const link = (
@@ -1698,6 +1809,7 @@ const errorClass =
           setError(step, "Enter a valid Vocaroo link starting with https://");
           return false;
         }
+
       }
 
       if (step === 6) {
@@ -1779,11 +1891,24 @@ const errorClass =
         (input) => input.checked && input.value === "Other",
       );
       roleOtherWrapper.classList.toggle("hidden", !isOther);
+      roleOtherWrapper.classList.toggle("flex", isOther);
       if (!isOther && roleOtherInput) roleOtherInput.value = "";
     };
 
     roleInterestInputs.forEach((input) => {
       input.addEventListener("change", toggleRoleOther);
+    });
+
+    const toggleSpanishVoice = () => {
+      if (!spanishVocarooWrapper) return;
+      const required = isSpanishVoiceRequired();
+      spanishVocarooWrapper.classList.toggle("hidden", !required);
+      spanishVocarooWrapper.classList.toggle("flex", required);
+      if (!required && spanishVocarooInput) spanishVocarooInput.value = "";
+    };
+
+    spanishFluencyInputs.forEach((input) => {
+      input.addEventListener("change", toggleSpanishVoice);
     });
 
     referralSelect?.addEventListener("change", toggleReferralOther);
@@ -1911,6 +2036,7 @@ const errorClass =
         toggleAvailability();
         toggleReferralOther();
         toggleRoleOther();
+        toggleSpanishVoice();
         if (fileNameText) {
           fileNameText.textContent = "Click to upload or drag & drop";
           fileNameText.classList.remove("text-brand-green");
@@ -1936,6 +2062,7 @@ const errorClass =
     toggleAvailability();
     toggleReferralOther();
     toggleRoleOther();
+    toggleSpanishVoice();
     showStep(1, false);
   }
 
