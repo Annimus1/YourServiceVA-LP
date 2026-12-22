@@ -1,5 +1,6 @@
 ---
 import HeaderItem from './HeaderItem.astro';
+import { canonicalUrl } from '../../lib/site';
 
 const dropdowns = [
   {
@@ -10,7 +11,7 @@ const dropdowns = [
       { name: 'Inside Sales Agent', url: '/services/inside-sales-agent' },
       { name: 'Intake Specialist', url: '/services/intake' },
       { name: 'Lead Generation', url: '/services/lead-generation' },
-      { name: 'Predictive Dialer', url: '/services/predictive-dialer-software' },
+      { name: 'Predictive Dialer', url: 'https://matedial.com/' },
       { name: 'Tech Support', url: '/services/tech-support' },
       { name: 'Virtual Assistants', url: '/services/virtual-assistants' },
     ]
@@ -18,12 +19,12 @@ const dropdowns = [
   {
     title: 'Industries',
     subItems: [
-      { name: 'Finance', url: '/industry/finance' },
-      { name: 'Healthcare', url: '/industry/healthcare' },
+      // { name: 'Finance', url: '/industry/finance' },
+      // { name: 'Healthcare', url: '/industry/healthcare' },
       { name: 'Home Improvement', url: '/industry/home-improvement' },
-      { name: 'Legal', url: '/industry/legal' },
+      // { name: 'Legal', url: '/industry/legal' },
       { name: 'Real Estate', url: '/industry/real-estate' },
-      { name: 'Solar', url: '/industry/solar' },
+      // { name: 'Solar', url: '/industry/solar' },
     ]
   },
   {
@@ -46,8 +47,8 @@ const simpleLinks = [
 <header class="relative top-0 z-50 w-full bg-[#FAF8F5] border-b border-gray-100 px-6">
   <div class="mx-auto flex max-w-7xl items-center justify-between">
     
-    <a href="/" class="flex items-center group transition-transform active:scale-98 py-4">
-      <img src="/img/Logo.png" alt="Your Service VA Logo" class="h-16 md:h-20 w-auto object-contain" />
+    <a href={canonicalUrl("/")} class="flex items-center group transition-transform active:scale-98 py-4">
+      <img src="/img/logo.webp" alt="Your Service VA Logo" width="360" height="203" class="h-16 md:h-20 w-auto object-contain" decoding="async" />
     </a>
 
     <nav class="hidden md:flex items-center gap-8">
@@ -56,13 +57,13 @@ const simpleLinks = [
       ))}
 
       {simpleLinks.map((link) => (
-        <a href={link.url} class="text-brand-blue font-medium text-md lg:text-xl hover:text-brand-green transition-colors py-4">{link.name}</a>
+        <a href={canonicalUrl(link.url)} class="text-brand-blue font-medium text-md lg:text-xl hover:text-brand-green transition-colors py-4">{link.name}</a>
       ))}
     </nav>
 
     <div class="flex items-center gap-4 py-4">
-      <a href="/contact" class="hidden sm:inline-flex items-center justify-center rounded-xl bg-brand-blue px-6 py-3 text-sm font-semibold text-white shadow-md hover:bg-brand-green/90 transition-all cursor-pointer active:scale-98">
-        Get Started
+      <a href={canonicalUrl("/contact")} class="hidden sm:inline-flex items-center justify-center rounded-xl bg-brand-blue px-6 py-3 text-sm font-semibold text-white shadow-md hover:bg-brand-green/90 transition-all cursor-pointer active:scale-98">
+        Book 1-Day Trial
       </a>
 
       <button id="mobile-menu-button" class="md:hidden flex h-10 w-10 items-center justify-center rounded-lg text-brand-blue hover:bg-gray-100 transition-colors cursor-pointer" aria-label="Toggle Menu">
@@ -91,7 +92,7 @@ const simpleLinks = [
           
           <div class="hidden flex-col bg-gray-50/60 rounded-xl mt-1 px-4 py-2 gap-1 mobile-sub-menu">
             {dropdown.subItems.map((item) => (
-              <a href={item.url} class="block py-2 text-sm text-gray-700 hover:text-brand-green font-medium">
+              <a href={canonicalUrl(item.url)} class="block py-2 text-sm text-gray-700 hover:text-brand-green font-medium">
                 {item.name}
               </a>
             ))}
@@ -100,11 +101,11 @@ const simpleLinks = [
       ))}
 
       {simpleLinks.map((link) => (
-        <a href={link.url} class="py-3 border-b border-gray-100/80 hover:text-brand-green">{link.name}</a>
+        <a href={canonicalUrl(link.url)} class="py-3 border-b border-gray-100/80 hover:text-brand-green">{link.name}</a>
       ))}
       
-      <a href="/contact" class="sm:hidden mt-4 w-full inline-flex items-center justify-center rounded-xl bg-brand-blue py-3 text-sm font-semibold text-white shadow-sm">
-        Get Started
+      <a href={canonicalUrl("/contact")} class="sm:hidden mt-4 w-full inline-flex items-center justify-center rounded-xl bg-brand-blue py-3 text-sm font-semibold text-white shadow-sm">
+        Book 1-Day Trial
       </a>
     </nav>
   </div>

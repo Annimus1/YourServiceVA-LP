@@ -1,5 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import { serviceSchema, faqSchema } from '../../lib/schema';
 import Hero from '../../components/Common/Hero.astro';
 import TrustedBy from '../../components/Common/TrustedBy.astro';
 import GenericSection from '../../components/Common/GenericSection.astro';
@@ -85,7 +86,19 @@ const intakeRoles = {
 }
 ---
 
-<Layout title="YourServiceva | Lead Intake & Qualification Support Services">
+<Layout
+  title="Lead Intake & Qualification Specialists | Your Service VA"
+  description="Capture and qualify leads faster with dedicated intake specialists who handle inbound inquiries, screening, document collection, and scheduling."
+  schema={[
+    serviceSchema({
+      name: "Lead Intake & Qualification Services",
+      serviceType: "Lead Intake Outsourcing",
+      description: "Capture and qualify leads faster with dedicated intake specialists who handle inbound inquiries, screening, document collection, and scheduling.",
+      path: "/services/intake/",
+    }),
+    faqSchema(FAQs),
+  ]}
+>
   <Hero heroData={heroData} >    
     <div class="absolute -top-14.5 md:top-8 right-12 md:right-36 sm:right-4 w-72 md:w-auto bg-white/95 backdrop-blur-sm rounded-xl p-3 shadow-xl border border-gray-100 z-20 md:flex flex-col gap-2 min-w-40 sm:min-w-47.5 animate-bounce-slow">
       <div class="flex items-center justify-between text-xs md:text-lg font-bold text-gray-400">

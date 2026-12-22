@@ -1,4 +1,6 @@
 ---
+import { canonicalUrl } from '../../lib/site';
+
 const { dropdown } = Astro.props;
 const currentUrl = Astro.url.pathname;
 
@@ -46,7 +48,7 @@ const isDropdownActive = dropdown.subItems.some((item: Item) => isSubItemActive(
       const active = isSubItemActive(item.url);
       return (
         <a 
-          href={item.url} 
+          href={canonicalUrl(item.url)} 
           class:list={[
             "block rounded-lg px-4 py-2.5 text-base transition-colors font-medium",
             active 

@@ -2,7 +2,7 @@
 const reviews = [
   {
     rating: "5.0",
-    text: "You guys provide an awesome service that I had no idea was possible through Upwork!",
+    text: "You guys provide an awesome service that I had no idea was possible via remote!",
     author: "Isham Hipsher",
     company: "Unwind Land CO",
     photo: "/img/clients/isham-hipsher.jpg",
@@ -14,13 +14,13 @@ const reviews = [
     company: "Head Hunter",
     photo: "/img/clients/joel.jpeg",
   },
-  {
-    rating: "5.0",
-    text: "Just want to say thanks so much for putting me in contact with Sean. I was officially hired by him after the 14 days trial!",
-    author: "Melvin Almendarez",
-    company: "Virtual Assistant",
-    photo: "/img/clients/melvin.webp",
-  },
+  // {
+  //   rating: "5.0",
+  //   text: "Just want to say thanks so much for putting me in contact with Sean. I was officially hired by him after the 14 days trial!",
+  //   author: "Melvin Almendarez",
+  //   company: "Virtual Assistant",
+  //   photo: "/img/clients/melvin.webp",
+  // },
   {
     rating: "5.0",
     text: `We’ve had an excellent experience working with your team. From the beginning, the process was smooth, professional, and efficient. The staff we’ve hired have been dependable, hardworking, and have integrated seamlessly into our operations.`,
@@ -46,11 +46,8 @@ const reviews = [
         </h2>
         <div class="flex flex-wrap items-center gap-3 mt-2">
           <span class="font-bold text-[#3d1d0e] text-base md:text-2xl"
-            >Your Service Reviews</span
+            >These are some of our clients' experiences.</span
           >
-          <span class="font-extrabold text-brand-green text-2xl">4.8</span>
-          <div class="flex text-amber-500 text-xl">★★★★★</div>
-          <span class="text-gray-500 text-sm font-medium">189 reviews</span>
         </div>
       </div>
     </div>
@@ -106,6 +103,9 @@ const reviews = [
                     src={review.photo}
                     alt={review.author}
                     class="w-12 h-12 rounded-full object-cover border border-gray-200"
+                    width="48" height="48"
+                    loading="lazy"
+                    decoding="async"
                   />
                   <div class="flex flex-col gap-0.5">
                     <span class="font-bold text-[#3d1d0e] text-sm md:text-xl">

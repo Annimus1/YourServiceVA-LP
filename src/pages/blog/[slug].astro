@@ -1,16 +1,16 @@
 ---
 import Layout from '../../layouts/Layout.astro';
-import { getPostById, getPosts } from '../../lib/posts';
+import { getPostBySlug, getPosts } from '../../lib/posts';
 
 export function getStaticPaths() {
   const posts = getPosts();
   return posts.map((post) => ({
-    params: { id: post.id },
+    params: { slug: post.slug },
   }));
 }
 
-const { id } = Astro.params;
-const post = getPostById(id);
+const { slug } = Astro.params;
+const post = getPostBySlug(slug);
 
 if (!post) {
   return Astro.redirect('/404');
@@ -19,7 +19,7 @@ if (!post) {
 const formattedDate = "Feb 24, 2026";
 ---
 
-<Layout title={`${post.title} - YourServiceVA`}>
+<Layout title={`${post.title} | Your Service VA`} description={post.description}>
   <main class="max-w-7xl mx-auto px-6 py-12 text-[#3d1d0e]">
     
     {post.image && (
@@ -78,6 +78,7 @@ const formattedDate = "Feb 24, 2026";
                   alt={item.title} 
                   class="w-full h-full object-cover"
                   loading="lazy"
+                  decoding="async"
                 />
               </div>
             )}

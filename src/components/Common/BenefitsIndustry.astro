@@ -43,6 +43,8 @@ const BenefitsData: BenefitsType = Astro.props.BenefitsData;
           src={BenefitsData.image} 
           alt="Solar renewable operations" 
           class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+          loading="lazy"
+          decoding="async"
         />
         
         <div class="absolute inset-0 bg-linear-to-t from-black/90 via-black/20 to-transparent"></div>

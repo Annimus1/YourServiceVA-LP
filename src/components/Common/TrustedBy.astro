@@ -13,7 +13,7 @@ const companies = [
   <div class="mx-auto max-w-7xl px-6">
     
     <h2 class="text-center text-xs md:text-4xl font-bold tracking-widest text-[#3d1d0e]/60 uppercase mb-8">
-      TRUSTED BY 1,000+ ENTREPRENEURS, AGENCIES, AND GROWING COMPANIES
+      TRUSTED BY FOUNDERS, AGENCIES, AND GROWING TEAMS
     </h2>
 
     <div class="relative w-full overflow-hidden before:absolute before:left-0 before:top-0 before:z-10 before:h-full before:w-24 before:bg-linear-to-r before:from-[#FAF8F5] before:to-transparent after:absolute after:right-0 after:top-0 after:z-10 after:h-full after:w-24 after:bg-linear-to-l after:from-[#FAF8F5] after:to-transparent">
@@ -26,6 +26,9 @@ const companies = [
               src={company.logo} 
               alt={`${company.name} logo`} 
               class="h-9 w-32 md:h-20 object-contain opacity-40 grayscale hover:opacity-80 hover:grayscale-0 transition-all duration-300"
+              width="256" height="80"
+              loading="lazy"
+              decoding="async"
               title={company.name}
             />
           ))}
@@ -37,6 +40,9 @@ const companies = [
               src={company.logo} 
               alt={`${company.name} logo`} 
               class="h-9 w-32 md:h-20 object-contain opacity-40 grayscale hover:opacity-80 hover:grayscale-0 transition-all duration-300"
+              width="256" height="80"
+              loading="lazy"
+              decoding="async"
               title={company.name}
             />
           ))}

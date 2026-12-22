@@ -44,6 +44,8 @@ const genericData: GenericSectionProps = Astro.props.genericData
           src={genericData.image} 
           alt="Professional working" 
           class="w-full h-full object-cover object-center transform group-hover:scale-105 transition-transform duration-700 ease-out"
+          loading="lazy"
+          decoding="async"
         />
 
         <div class="absolute inset-0 bg-linear-to-t from-[#3d1d0e]/10 to-transparent pointer-events-none"></div>
