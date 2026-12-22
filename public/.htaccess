@@ -1,5 +1,11 @@
 RewriteEngine On
 
+# Legacy WordPress and retired page redirects
+RewriteRule ^tag(?:/.*)?$ https://www.yourserviceva.com/blog/ [R=301,L,NC]
+RewriteRule ^privacy-policy/?$ https://www.yourserviceva.com/privacy/ [R=301,L,NC]
+RewriteRule ^services/predictive-dialer-software/?$ https://matedial.com/ [R=301,L,NC]
+
+# Canonical domain and HTTPS
 RewriteCond %{HTTP_HOST} !^www\.yourserviceva\.com$ [NC,OR]
 RewriteCond %{HTTPS} !=on
 RewriteRule ^ https://www.yourserviceva.com%{REQUEST_URI} [L,R=301]
