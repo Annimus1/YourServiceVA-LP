@@ -626,16 +626,30 @@ const errorClass =
           </p>
         </div>
 
-        <div class="flex flex-col gap-2">
-          <label for="careers-modality" class={labelClass}>
+        <fieldset class="flex flex-col gap-3">
+          <legend class={`${labelClass} mb-1`}>
             Work modality preference
             <span class="font-medium normal-case text-gray-400">(optional)</span>
-          </label>
-          <select id="careers-modality" name="work_modality" class={selectClass}>
-            <option value="">Select a preference</option>
-            {modalities.map((modality) => <option value={modality.value}>{modality.label}</option>)}
-          </select>
-        </div>
+          </legend>
+          <p class="text-xs md:text-sm font-medium text-gray-400">
+            Select all that apply.
+          </p>
+          <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+            {
+              modalities.map((modality) => (
+                <label class={cardClass}>
+                  <input
+                    type="checkbox"
+                    name="work_modality"
+                    value={modality.value}
+                    class="mt-1 h-4 w-4 shrink-0 cursor-pointer rounded text-brand-blue focus:ring-brand-blue"
+                  />
+                  <span class="text-base md:text-lg font-bold text-[#3d1d0e]">{modality.label}</span>
+                </label>
+              ))
+            }
+          </div>
+        </fieldset>
 
         <p class={errorClass} data-quiz-error="3"></p>
       </div>
@@ -1234,7 +1248,7 @@ const errorClass =
           label: "What other positions would you be interested in?",
           dependsOn: { name: "role_interest", value: "Other" },
         },
-        { name: "work_modality", label: "Work modality" },
+        { name: "work_modality", label: "Work modality", type: "checkbox" },
       ],
     },
     {
