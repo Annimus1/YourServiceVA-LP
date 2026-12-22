@@ -1428,6 +1428,7 @@ const errorClass =
       }
     };
     const whatsappCode = form.querySelector("#careers-whatsapp-code") as HTMLSelectElement;
+    const countrySelect = form.querySelector("#careers-country") as HTMLSelectElement;
     const availabilityInput = form.querySelector("#careers-availability") as HTMLInputElement;
     const referralSelect = form.querySelector("#careers-referral") as HTMLSelectElement;
     const referralOtherWrapper = document.getElementById("careers-referral-other-wrapper") as HTMLElement;
@@ -1923,6 +1924,19 @@ const errorClass =
       input.addEventListener("change", toggleSpanishVoice);
     });
 
+    const syncWhatsappCountryCode = () => {
+      const selectedCountry = countrySelect?.value || "";
+      if (!selectedCountry || selectedCountry === "other") return;
+      const matchingOption = Array.from(whatsappCode.options).find(
+        (option) => option.dataset.countryId === selectedCountry,
+      );
+      if (matchingOption) {
+        whatsappCode.selectedIndex = matchingOption.index;
+      }
+    };
+
+    countrySelect?.addEventListener("change", syncWhatsappCountryCode);
+
     referralSelect?.addEventListener("change", toggleReferralOther);
 
     fileInput?.addEventListener("change", async () => {
@@ -2100,6 +2114,7 @@ const errorClass =
     toggleReferralOther();
     toggleRoleOther();
     toggleSpanishVoice();
+    syncWhatsappCountryCode();
     setCvState("idle");
     showStep(1, false);
   }
