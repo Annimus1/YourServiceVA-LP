@@ -1,16 +1,16 @@
 ---
 import Layout from '../../layouts/Layout.astro';
-import { getPostById, getPosts } from '../../lib/posts';
+import { getPostBySlug, getPosts } from '../../lib/posts';
 
 export function getStaticPaths() {
   const posts = getPosts();
   return posts.map((post) => ({
-    params: { id: post.id },
+    params: { slug: post.slug },
   }));
 }
 
-const { id } = Astro.params;
-const post = getPostById(id);
+const { slug } = Astro.params;
+const post = getPostBySlug(slug);
 
 if (!post) {
   return Astro.redirect('/404');

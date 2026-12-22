@@ -578,12 +578,40 @@ const POSTS = [
   }
 ];
 
+const SLUG_BY_ID: Record<string, string> = {
+  "c1a3b906-125a-49a3-afa4-69c34dd8950d": "real-estate-isa-lead-conversion",
+  "e492f821-385b-4c22-bfa1-11c24dd950fd": "fintech-outbound-compliance-objections",
+  "d109b616-491a-4293-8cf4-77e23bb895ee": "solar-sales-scripting-first-10-seconds",
+  "f821c8b8-895c-4da4-8b1e-2de18ef89516": "b2b-saas-prospecting-multi-channel-outreach",
+  "a012d3a6-125a-4ea1-b2a3-89d34dd96044": "healthcare-staffing-outbound-clinical-talent",
+  "7822b606-582c-4fb2-a1f9-99d24cc950dd": "data-scraping-b2b-investor-lists",
+  "b109a612-901a-4392-8bf1-44e13cc950de": "geotargeting-homeowners-solar-gains",
+  "f492c8b8-095a-4da4-8b1e-2de24ff89517": "real-estate-skip-tracing-off-market-sellers",
+  "c31a4717-385b-4c22-bfa1-11c24dd950fd": "class-action-mass-tort-claimant-leads",
+  "e9012d36-491a-4293-8cf4-77e23bb895ff": "b2b-enterprise-it-contracts-technographic-filters",
+  "8109b616-125a-4ea1-b2a3-89d34dd96045": "predictive-dialer-multi-line-ratios",
+  "d194a2b7-582c-4fb2-a1f9-99d24cc950dd": "preventing-spam-labels-solar-dials",
+  "f109c8b8-095a-4da4-8b1e-2de24ff89518": "debt-collection-dialer-setups-compliance",
+  "31a4a717-385b-4c22-bfa1-11c24dd950fe": "commercial-property-cold-calling-funnels",
+  "e9012a61-901a-4392-8bf1-44e13cc950ff": "medical-outbound-recall-automated-dialing",
+  "2822d3a6-895c-4da4-8b1e-2de28ef89516": "rapid-legal-intake-first-5-minutes",
+  "61a4b616-125a-4ea1-b2a3-89d34dd96046": "urgent-care-patient-intake-remote-specialists",
+  "e90122b7-582c-4fb2-a1f9-99d24cc950dd": "small-business-lending-intake-blueprint",
+  "8109a717-385b-4c22-bfa1-11c24dd950ff": "commercial-tenant-applications-reit",
+  "d194d3a6-491a-4293-8cf4-77e23bb895gg": "homeowner-roof-prequalification-solar-intake",
+};
+
 const getPosts = () => {
-  return POSTS;
+  return POSTS.map((post) => ({ ...post, slug: SLUG_BY_ID[post.id] ?? post.id }));
+}
+
+const getPostBySlug = (slug: string) => {
+  const post = getPosts().find((item) => item.slug === slug);
+  return post;
 }
 
 const getPostById = (id: string) => {
-  return POSTS.find(post => post.id === id);
+  return getPosts().find((post) => post.id === id);
 }
 
-export { getPosts, getPostById, POSTS }
+export { getPosts, getPostBySlug, getPostById, POSTS }
