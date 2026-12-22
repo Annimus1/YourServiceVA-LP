@@ -9,7 +9,7 @@ const organization = {
   name: "Your Service VA",
   alternateName: "YourServiceVA",
   url: `${SITE_URL}/`,
-  logo: `${SITE_URL}/img/Logo.png`,
+  logo: `${SITE_URL}/img/logo.webp`,
   description:
     "Your Service VA connects growing companies with trained, vetted virtual assistants for administrative, sales, customer support, lead generation, and operational roles.",
   sameAs: [

@@ -28,6 +28,9 @@ const schemas = Astro.props.schema
     <meta name="generator" content={Astro.generator} />
     <link rel="canonical" href={canonical} />
     <meta name="description" content={description} />
+    {Astro.props.preloadImage && (
+      <link rel="preload" as="image" href={Astro.props.preloadImage} type="image/webp" fetchpriority="high" />
+    )}
     {schemas.map((item) => (
       <script type="application/ld+json" set:html={JSON.stringify(item)} />
     ))}

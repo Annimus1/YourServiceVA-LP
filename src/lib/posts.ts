@@ -6,7 +6,7 @@ const POSTS = [
     "description": "In high-stakes property markets, response times dictate your revenue. Discover how dedicated Inside Sales Agents manage early-stage cold outreach, handle tough objections, and nurture property lists effectively to prevent deal decay.",
     "service": "Inside Sales Agent",
     "Industry": "Real Estate",
-    "image": "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+    "image": "/img/blog/05c742051097.webp",
     "content": [
       {
         "title": "The Property Lead Bottleneck in Modern Brokerages",
@@ -24,7 +24,7 @@ const POSTS = [
           "Using strict BANT (Budget, Authority, Need, Timeline) qualification frameworks, the agent systematically screens the prospect. They discover if the buyer is pre-approved for a mortgage, isolate their preferred neighborhood parameters, map out their exact relocation timeline, and identify whether they have an existing property to sell first.",
           "Once a prospect matches the brokerage's precise ideal buyer criteria, the ISA triggers a live calendar handshake. Instead of handing off a cold name and phone number, they book a hard appointment straight into the internal agent's calendar, complete with comprehensive discovery notes so the closer can step in perfectly prepped to seal the deal."
         ],
-        "image": "https://images.unsplash.com/photo-1522881451255-f59ad836fdfb?q=80&w=1272&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+        "image": "/img/blog/1f8e6a80a28f.webp"
       },
       {
         "title": "Overcoming Common Property Objections",
@@ -43,7 +43,7 @@ const POSTS = [
     "description": "Prospecting financial products requires absolute script precision, high emotional intelligence, and rigorous security compliance. Learn how specialized remote ISAs navigate market friction and lock in enterprise discovery calls.",
     "service": "Inside Sales Agent",
     "Industry": "Finance",
-    "image": "https://images.unsplash.com/photo-1578357078586-491adf1aa5ba?q=80&w=764&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+    "image": "/img/blog/7fc14fe319cc.webp",
     "content": [
       {
         "title": "Building Instant Trust in High-Regulation Environments",
@@ -61,7 +61,7 @@ const POSTS = [
           "They leverage real-time industry benchmarks to trigger curiosity. By analyzing the target firm's public infrastructure indicators, the ISA can introduce highly specific hooks: 'We've been tracking transaction latency markers across processing firms in your sector, and we are seeing companies optimize their overhead by up to 18% by adjusting their clearing frameworks. I want to share the comparative layout we built for your primary competitor.'",
           "This highly targeted approach shifts the prospect's stance from defensive to analytical. The ISA smoothly addresses administrative hurdles, bypasses administrative gatekeepers via professional persistence, and maps out the corporate hierarchy to ensure the resulting calendar appointment connects with a true budget-holding executive."
         ],
-        "image": "https://images.unsplash.com/photo-1588600878108-578307a3cc9d?q=80&w=1176&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+        "image": "/img/blog/bafbf13dfa97.webp"
       }
     ]
   },
@@ -71,7 +71,7 @@ const POSTS = [
     "description": "Residential clean energy prospecting is crowded and highly competitive. Here is how modern outbound agents break down standard consumer resistance patterns and book qualified property assessments.",
     "service": "Inside Sales Agent",
     "Industry": "Solar",
-    "image": "https://images.unsplash.com/photo-1579017308347-e53e0d2fc5e9?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+    "image": "/img/blog/4f09dad248e8.webp",
     "content": [
       {
         "title": "Breaking the Consumer Resistance Barrier Instantly",
@@ -89,7 +89,7 @@ const POSTS = [
           "The inside agent opens up remote mapping software live during the conversation to analyze the property's roof alignment, assessing whether there is adequate unshaded square footage facing south or west. Simultaneously, they qualify the homeowner's financial baseline, ensuring their average monthly utility spend crosses the threshold where solar integration actually delivers mathematical ROI.",
           "If the property matches the criteria, the ISA builds immediate excitement around a customized digital consumption report: 'Based on your roof structure, you are actively overpaying your utility provider for power you could be producing independently. I'm locking in your neighborhood's technical consultant to drop off your exact property offset blueprint this Thursday afternoon.'"
         ],
-        "image": "https://images.unsplash.com/photo-1579616043939-95d87a6e8512?q=80&w=1169&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+        "image": "/img/blog/ec5c1abc62ab.webp"
       }
     ]
   },
@@ -99,7 +99,7 @@ const POSTS = [
     "description": "Corporate software buyers require sophisticated, high-touch sales frameworks. Learn how elite remote sales agents combine precise phone tracks with strategic digital layers to build pipeline velocity.",
     "service": "Inside Sales Agent",
     "Industry": "Tech Support",
-    "image": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=1115&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+    "image": "/img/blog/b07e6b872eff.webp",
     "content": [
       {
         "title": "The Evolution of Corporate Enterprise Software Sourcing",
@@ -117,7 +117,7 @@ const POSTS = [
           "Rather than immediately pitching the platform via text, the agent interacts with the target executive's public content and shares relevant industry whitepapers or case studies customized to their vertical. By the time the ISA executes the first direct phone dial, the executive has already interacted with your brand multiple times.",
           "When the connection is made, the call script focuses entirely on operational efficiency: 'We recently helped a similar engineering firm reduce their cloud processing latency by 22% within their existing infrastructure. I'm calling to see if your team is hitting those same deployment limits this quarter.' The result is a highly analytical, respect-driven call that smoothly converts into a high-value demo booking."
         ],
-        "image": "https://images.unsplash.com/photo-1559678578-566e25631e89?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+        "image": "/img/blog/38812eb99dea.webp"
       }
     ]
   },
@@ -127,7 +127,7 @@ const POSTS = [
     "description": "Medical facilities face unprecedented personnel shortages. Discover how remote inside agents aggressively hunt, pre-screen, and qualify passive medical professionals for high-demand placement.",
     "service": "Inside Sales Agent",
     "Industry": "Healthcare",
-    "image": "https://images.unsplash.com/photo-1584515933487-779824d29309?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+    "image": "/img/blog/f429e1e4d8f1.webp",
     "content": [
       {
         "title": "Navigating the Aggressive Clinical Personnel Shortage",
@@ -145,7 +145,7 @@ const POSTS = [
           "During the initial phone touchpoint, the ISA precisely maps out the clinician's career background, verifies their current active state licenses, logs their specific sub-specialty certifications, and qualifies their availability parameters regarding complex shift structures or regional travel assignments.",
           "By cross-referencing this data against the healthcare facility's exact regulatory compliance needs, the agent filters out incompatible profiles instantly. Qualified, high-interest candidates are then fast-tracked directly into the facility's internal recruitment pipeline, drastically shrinking standard time-to-hire metrics and preventing operational understaffing penalties."
         ],
-        "image": "https://images.unsplash.com/photo-1630531210902-0673fd470570?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+        "image": "/img/blog/6af849326903.webp"
       }
     ]
   },
@@ -157,7 +157,7 @@ const POSTS = [
     "description": "Raw data is completely useless without precise validation layers. We break down how specialized lead gen virtual assistants unearth hidden company profiles and secure pristine prospecting files.",
     "service": "Lead Generation",
     "Industry": "Finance",
-    "image": "https://images.unsplash.com/photo-1529078155058-5d716f45d604?q=80&w=1169&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+    "image": "/img/blog/9fd264626aa1.webp",
     "content": [
       {
         "title": "The Myth of the Bought Email Database",
@@ -175,7 +175,7 @@ const POSTS = [
           "Once the target institutional profiles are located, the assistant pulls direct corporate email paths and verified telephone lines. They completely eliminate generic administrative inboxes like 'info@' or 'sales@', tracking down the precise business addresses of C-level executives and key financial stakeholders instead.",
           "Before a single piece of data lands in your sales team's hands, it undergoes a rigorous triple-step verification process. The assistant runs real-time SMTP handshake tests to confirm the inbox is live, utilizes advanced regex scripts to fix formatting bugs, and structures the final CSV file with clean metadata so your outreach software can execute flawless custom personalization tokens."
         ],
-        "image": "https://images.unsplash.com/photo-1608516538339-e3ed42706e6f?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+        "image": "/img/blog/e672ad72a43b.webp"
       }
     ]
   },
@@ -185,7 +185,7 @@ const POSTS = [
     "description": "Blanket marketing drops waste immense budget. Discover how remote data assistants map solar-ready neighborhoods using visual property tools and land registry records.",
     "service": "Lead Generation",
     "Industry": "Solar",
-    "image": "https://images.unsplash.com/photo-1604351888999-9ea0a2851e61?q=80&w=686&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+    "image": "/img/blog/a2fa44623120.webp",
     "content": [
       {
         "title": "Why Precision Matters in Clean Energy Lead Generation",
@@ -203,7 +203,7 @@ const POSTS = [
           "Simultaneously, they cross-reference these structures with local property tax data and county land registries. This step ensures that the list only contains verified, single-family primary property owners while completely filtering out renters, commercial properties, and corporate holding entities.",
           "The final lead files delivered to your dialer infrastructure include detailed, context-rich fields: the homeowner's full name, confirmed direct contact lines, exact roof square footage calculations, estimated historical local utility pricing structures, and regional solar incentive eligibility markers. This deep data asset empowers your ISAs to deliver a highly customized, irresistible closing pitch on the very first touchpoint."
         ],
-        "image": "https://plus.unsplash.com/premium_photo-1714618982739-a48bdef8a73b?q=80&w=711&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+        "image": "/img/blog/d0e21867e9ee.webp"
       }
     ]
   },
@@ -213,7 +213,7 @@ const POSTS = [
     "description": "The highest margin real estate investments are never listed on public networks. Learn how virtual lead generation specialists trace distressed property ownership data to uncover hidden off-market deals.",
     "service": "Lead Generation",
     "Industry": "Real Estate",
-    "image": "https://images.unsplash.com/photo-1605146769289-440113cc3d00?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+    "image": "/img/blog/6cf7560b7731.webp",
     "content": [
       {
         "title": "The Competitive Danger of the MLS",
@@ -231,7 +231,7 @@ const POSTS = [
           "When a distressed property is owned by an anonymous corporate shell entity or a complex Multi-Member LLC, our researchers execute deep corporate skip tracing operations. They dig through state business filing histories and operating agreements to pull the full names of the managing partners and true decision-makers.",
           "Using professional-grade skip tracing software platforms, the assistant matches those names against credit bureau histories, phone carrier logs, and utility records to locate highly accurate personal cell phone lines, email structures, and current relative addresses. This gives your investment team an uncontested outbound pathway straight to the key stakeholder."
         ],
-        "image": "https://images.unsplash.com/photo-1476385822777-70eabacbd41f?q=80&w=1074&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+        "image": "/img/blog/837f1349f78f.webp"
       }
     ]
   },
@@ -241,7 +241,7 @@ const POSTS = [
     "description": "Legal mass-tort campaign sourcing demands absolute data compliance and surgical accuracy. Discover how our remote data teams compile airtight claimant demographic files.",
     "service": "Lead Generation",
     "Industry": "Legal",
-    "image": "https://images.unsplash.com/photo-1660854088062-c178a98550cd?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+    "image": "/img/blog/5f01f544ccd1.webp",
     "content": [
       {
         "title": "The Rigorous Standards of Legal Lead Sourcing",
@@ -250,7 +250,7 @@ const POSTS = [
           "A single faulty data point can result in your firm spending significant administrative hours chasing a claimant who has zero standing to join a litigation framework, leading to wasted marketing spend and severe intake delays.",
           "Our remote legal lead generation specialists understand the delicate, highly technical nature of mass-tort data mapping. We specialize in building clean, pre-filtered, compliant data directories that maximize your firm's case validation ratios from day one."
         ],
-        "image": "https://images.unsplash.com/photo-1668239596261-62f94059533e?q=80&w=1171&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+        "image": "/img/blog/9ac3aaafe316.webp"
       },
       {
         "title": "Cross-Referencing Public Records and Medical Geography Indicators",
@@ -269,7 +269,7 @@ const POSTS = [
     "description": "Stop pitching software solutions to firms with incompatible setups. Learn how our remote data assistants extract deep digital footprints to map high-value B2B technology targets.",
     "service": "Lead Generation",
     "Industry": "Tech Support",
-    "image": "https://images.unsplash.com/photo-1556740772-1a741367b93e?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDF8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+    "image": "/img/blog/1e25f7fb55cb.webp",
     "content": [
       {
         "title": "The Strategic Edge of Technographic Data Analysis",
@@ -287,7 +287,7 @@ const POSTS = [
           "This granular mapping allows our assistants to segment companies into high-value opportunity buckets: identifying organizations running legacy, unpatched software versions or systems approaching natural contractual replacement cycles.",
           "Once the technical target list is verified, the assistant builds out the corresponding corporate directory, pulling direct contact vectors for the precise IT Directors, Security Officers, and Technology Chiefs who manage those specific platform budgets, ensuring your sales pipeline connects with the absolute right buyer profile."
         ],
-        "image": "https://images.unsplash.com/photo-1573867901325-b55d3928d6c9?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+        "image": "/img/blog/5e497ebf7ea4.webp"
       }
     ]
   },
@@ -299,7 +299,7 @@ const POSTS = [
     "description": "Are your remote outbound callers sitting in draining silence? Discover how adjusting network line limits eliminates pipeline delay metrics entirely while maximizing talk time.",
     "service": "Predictive Dialer",
     "Industry": "Telemarketing",
-    "image": "https://images.unsplash.com/photo-1560264280-88b68371db39?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+    "image": "/img/blog/ae0084d5a7ac.webp",
     "content": [
       {
         "title": "The Critical Math Behind Predictive Dialer Efficiency",
@@ -308,7 +308,7 @@ const POSTS = [
           "A predictive dialer completely solves this efficiency gap by utilizing advanced mathematical algorithms to place calls across multiple lines simultaneously ahead of active agents. The software calculates connection history parameters, average agent talk times, and current staffing levels to drop dead lines automatically.",
           "However, managing a predictive platform requires constant, precise technical oversight. If your multi-line ratio is configured too low, your agents sit in expensive silence waiting for calls; if it is set too high, the system drops answered lines, generating severe carrier compliance issues and frustrating consumers."
         ],
-        "image": "https://images.unsplash.com/photo-1708011271935-3e109df56fe0?q=80&w=1173&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+        "image": "/img/blog/0f4d17de338c.webp"
       },
       {
         "title": "Fine-Tuning System Thresholds and Eradicating Answering Machine Lag",
@@ -327,7 +327,7 @@ const POSTS = [
     "description": "Carrier spam alerts kill consumer connection metrics instantly. Learn how our dialer assistants execute continuous caller ID rotation and reputation maintenance strategies.",
     "service": "Predictive Dialer",
     "Industry": "Solar",
-    "image": "https://images.unsplash.com/photo-1712701425609-3ab78cd5fba0?q=80&w=1074&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+    "image": "/img/blog/b7605e071b5c.webp",
     "content": [
       {
         "title": "The Silent Pipeline Killer: 'Spam Likely' Caller Identifiers",
@@ -336,7 +336,7 @@ const POSTS = [
           "Modern telecommunication networks and mobile security apps employ highly aggressive behavioral analysis filters. If a specific outbound phone number places a high volume of consecutive calls or receives standard consumer blocks, major carriers universally flag the number across national mobile networks.",
           "For solar brokerages executing wide regional prospecting campaigns, keeping outbound phone numbers clean is an ongoing challenge. Managing this reputation infrastructure requires dedicated technical attention behind the scenes."
         ],
-        "image": "https://images.unsplash.com/photo-1654440059496-133b3c97c823?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+        "image": "/img/blog/fb177d92aedb.webp"
       },
       {
         "title": "Implementing Advanced STIR/SHAKEN Token Signatures and Rotation Loops",
@@ -355,7 +355,7 @@ const POSTS = [
     "description": "High-volume collection calls demand strict adherence to federal contact rules. Discover how our dialer managers build safe automated dialer structures that respect legal boundaries.",
     "service": "Predictive Dialer",
     "Industry": "Finance",
-    "image": "https://images.unsplash.com/photo-1628348068343-c6a848d2b6dd?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+    "image": "/img/blog/1c34e278e370.webp",
     "content": [
       {
         "title": "Navigating Regulatory Landmines in Financial Collections",
@@ -373,7 +373,7 @@ const POSTS = [
           "They structure advanced re-queue matrices for unanswered lines, separating disconnected phone vectors from busy signals. When an active contact requests a call cessation, our assistants configure instant, system-wide blocklists across all enterprise servers under 60 seconds.",
           "This meticulous technical setup guarantees complete protection for your financial brand, maintaining an impeccable compliance track record while systematically cleaning your database and driving optimal account recovery metrics."
         ],
-        "image": "https://images.unsplash.com/photo-1726137065539-1aa2cb315e80?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+        "image": "/img/blog/476d4b74e221.webp"
       }
     ]
   },
@@ -383,7 +383,7 @@ const POSTS = [
     "description": "Covering massive regional asset directories manually takes commercial real estate brokerages months. Learn how predictive dialers compress workflows into days.",
     "service": "Predictive Dialer",
     "Industry": "Real Estate",
-    "image": "https://images.unsplash.com/photo-1511883040705-6011fad9edfc?q=80&w=1174&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+    "image": "/img/blog/f061c8228556.webp",
     "content": [
       {
         "title": "The Commercial Broker's Volume Challenge",
@@ -392,7 +392,7 @@ const POSTS = [
           "Attempting to dial through massive databases of commercial property owners manually is an exceptionally slow process. A broker can spend weeks leaving unanswered messages, stalling their pipeline velocity and pulling them away from high-level investor negotiations.",
           "By deploying a multi-line predictive dialer, commercial brokerages compress long research timelines into high-volume outbound campaigns, allowing the system to scan extensive property listings and instantly connect active investors with available agents."
         ],
-        "image": "https://plus.unsplash.com/premium_photo-1661370293412-2770dd5c4b02?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+        "image": "/img/blog/2fa30e694f0c.webp"
       },
       {
         "title": "Deploying Pre-Recorded Voicemail Drops and Live Routing Architecture",
@@ -411,7 +411,7 @@ const POSTS = [
     "description": "Re-engaging thousands of historical patients requires automated systems. Discover how our predictive dialer setups streamline healthcare appointment confirmation loops seamlessly.",
     "service": "Predictive Dialer",
     "Industry": "Healthcare",
-    "image": "https://images.unsplash.com/photo-1603398938378-e54eab446dde?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+    "image": "/img/blog/65ca36f66cc5.webp",
     "content": [
       {
         "title": "The Hidden Revenue Leak in Healthcare Practice Management",
@@ -429,7 +429,7 @@ const POSTS = [
           "The system utilizes advanced routing parameters: the instant a patient confirms their identity and expresses an immediate desire to secure a consultation slot, the line bridges smoothly to your active medical scheduling virtual assistants.",
           "This automated architecture operates continuously behind the scenes, transforming stale medical patient databases into highly structured appointment pipelines while keeping your on-site medical staff entirely focused on delivering excellent in-person clinical care."
         ],
-        "image": "https://images.unsplash.com/photo-1528845922818-cc5462be9a63?q=80&w=1074&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+        "image": "/img/blog/ec2c42ca5b6f.webp"
       }
     ]
   },
@@ -441,7 +441,7 @@ const POSTS = [
     "description": "Accident and personal injury victims call multiple law firms back-to-back. Discover how specialized remote intake specialists capture cases instantly and secure digital retainers before competitors react.",
     "service": "Intake Specialist",
     "Industry": "Legal",
-    "image": "https://images.unsplash.com/photo-1507679799987-c73779587ccf?q=80&w=1171&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+    "image": "/img/blog/b5a567275d7d.webp",
     "content": [
       {
         "title": "The High-Stakes Timeline of Personal Injury Sourcing",
@@ -450,7 +450,7 @@ const POSTS = [
           "If your firm routes a distressed caller to a generic answering service or an automated voicemail box, they will hang up immediately and click the very next legal listing. Capturing these critical leads requires an immediate, high-empathy human connection available 24/7.",
           "Our specialized remote legal intake specialists sit on the front lines of your intake infrastructure. They are meticulously trained to intercept incoming legal inquiries instantly, executing systematic screening procedures to lock down case parameters before the prospect can move to a competitor."
         ],
-        "image": "https://plus.unsplash.com/premium_photo-1698084059393-103cb8b86253?q=80&w=720&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+        "image": "/img/blog/02f3b66343cb.webp"
       },
       {
         "title": "Empathy-Driven Discovery Scripting & Digital Retainer Pushes",
@@ -469,7 +469,7 @@ const POSTS = [
     "description": "Overburdened clinical desks lead to exhausting wait times and patient drop-offs. Learn how remote intake assistants handle triage check-in flows securely.",
     "service": "Intake Specialist",
     "Industry": "Healthcare",
-    "image": "https://plus.unsplash.com/premium_photo-1673953510107-d5aee40d80a7?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mjl8fG1lZGljYWx8ZW58MHx8MHx8fDA%3D",
+    "image": "/img/blog/4ca58d1342c2.webp",
     "content": [
       {
         "title": "Eliminating the Administrative Backlog in Modern Clinics",
@@ -478,7 +478,7 @@ const POSTS = [
           "This administrative overload creates an immediate bottleneck, resulting in long waiting room delays, data entry errors in electronic health records (EHR), and a highly frustrating check-in experience for sick patients who require immediate attention.",
           "By delegating patient ingestion data flows to a remote medical intake specialist, healthcare networks decouple administrative paperwork from localized physical care, creating a streamlined operational pipeline that optimizes overall clinical throughput."
         ],
-        "image": "https://plus.unsplash.com/premium_photo-1764691282266-abc6602f9814?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+        "image": "/img/blog/ad5caec07660.webp"
       },
       {
         "title": "Pre-Admission Data Collection and Strict Data Security Protocols",
@@ -497,7 +497,7 @@ const POSTS = [
     "description": "Commercial loan verification requires rigorous financial checklist compliance. Discover how our intake agents audit applicant files and accelerate underwriting loops.",
     "service": "Intake Specialist",
     "Industry": "Finance",
-    "image": "https://images.unsplash.com/photo-1473186505569-9c61870c11f9?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+    "image": "/img/blog/df50ef9050a1.webp",
     "content": [
       {
         "title": "The Friction Point in Commercial Capital Funding",
@@ -515,7 +515,7 @@ const POSTS = [
           "If an application fails to meet baseline parameters, the intake specialist contacts the business owner to secure the missing records, walking them through document collection portals to maintain absolute momentum.",
           "Once the application folder matches all underwriting rules, the specialist structures the final credit file into a clean summary presentation dashboard, accelerating internal lending approval speeds and driving higher transaction volumes for your financial enterprise."
         ],
-        "image": "https://images.unsplash.com/photo-1554224155-6726b3ff858f?q=80&w=1311&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+        "image": "/img/blog/09e73c46841f.webp"
       }
     ]
   },
@@ -525,7 +525,7 @@ const POSTS = [
     "description": "Unqualified tenants destroy commercial asset yields. Learn how remote intake virtual assistants build robust background screening filters and centralize application logs.",
     "service": "Intake Specialist",
     "Industry": "Real Estate",
-    "image": "https://images.unsplash.com/photo-1590986201364-ce95ab280ca2?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+    "image": "/img/blog/8c0302f03db0.webp",
     "content": [
       {
         "title": "Protecting Commercial Asset Yields via Structural Screening",
@@ -544,7 +544,7 @@ const POSTS = [
           "The completed application folders—along with verified credit profiles, corporate records, and reference summaries—are organized within your central property dashboard, enabling your leasing team to make data-backed placement decisions quickly.",
           "This automated architecture operates continuously behind the scenes, transforming raw leasing applications into highly structured tenant pipelines while keeping your on-site property management team focused on asset maintenance operations."
         ],
-        "image": "https://images.unsplash.com/photo-1628348068343-c6a848d2b6dd?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+        "image": "/img/blog/1c34e278e370.webp"
       }
     ]
   },
@@ -554,7 +554,7 @@ const POSTS = [
     "description": "Sending field sales estimators to non-qualified roof layouts is an expensive operational failure. Let's fix your qualification pipeline rules.",
     "service": "Intake Specialist",
     "Industry": "Solar",
-    "image": "https://images.unsplash.com/photo-1624397640148-949b1732bb0a?q=80&w=1074&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+    "image": "/img/blog/063e83bc00d9.webp",
     "content": [
       {
         "title": "The High Operational Overhead of Inefficient Solar Field Estimations",
@@ -563,7 +563,7 @@ const POSTS = [
           "If a representative drives hours to a home only to discover that the property roof is covered in massive, protected tree shading, or that the electrical main board requires an expensive, thousands-of-dollars upgrade before solar integration can occur, the operation represents a total net loss.",
           "To maximize the efficiency of your field operations team, your inbound pipeline must integrate a rigorous remote intake pre-qualification filter that evaluates every residential property before any calendar booking is confirmed."
         ],
-        "image": "https://images.unsplash.com/photo-1463173904305-ba479d2123b7?q=80&w=1258&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+        "image": "/img/blog/d1310a8b499e.webp"
       },
       {
         "title": "Verifying Structural Shading Factors and Comprehensive Data Verification",

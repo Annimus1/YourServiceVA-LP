@@ -154,6 +154,9 @@ const AboutStructureSectionData = {
             src={aboutHeroData.photo}
             alt="Our global corporate team collaborating"
             class="w-full h-full object-cover"
+            loading="eager"
+            fetchpriority="high"
+            decoding="async"
           />
         </div>
       </div>
@@ -293,6 +296,8 @@ const AboutStructureSectionData = {
                 src={leader.image}
                 alt={leader.name}
                 class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                loading="lazy"
+                decoding="async"
               />
             </div>
             <h3 class="text-xl md:text-3xl font-extrabold text-[#3d1d0e] tracking-tight">
