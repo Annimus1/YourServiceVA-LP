@@ -344,14 +344,6 @@ const noticePeriods = [
   { value: "More than 3 months", label: "More than 3 months" },
 ];
 
-const interviewModalities = [
-  {
-    value: "Live call",
-    label: "Live call",
-    hint: "A 20–30 minute conversation with our team.",
-  },
-];
-
 const conditionOptions = [
   { value: "Yes, fully", label: "Yes, fully" },
   { value: "Yes, with prior notice", label: "Yes, with prior notice" },
@@ -979,7 +971,7 @@ const errorClass =
       <div class="quiz-step hidden flex-col gap-5" data-quiz-step="6">
         <fieldset class="flex flex-col gap-3">
           <legend class={`${labelClass} mb-1`}>
-            Do you have a backup power source (e.g., UPS, generator, or charged laptop)? <span class="text-[#FF6B4A]">*</span>
+            Do you have a backup power source (e.g., UPS, generator, or a strong battery laptop)? <span class="text-[#FF6B4A]">*</span>
           </legend>
           <p class="text-xs md:text-sm font-medium text-gray-400">
             It helps us confirm you can stay online during an outage.
@@ -1021,28 +1013,6 @@ const errorClass =
               </label>
             ))}
           </div>
-        </fieldset>
-
-        <fieldset class="flex flex-col gap-3">
-          <legend class={`${labelClass} mb-1`}>
-            Preferred interview modality <span class="text-[#FF6B4A]">*</span>
-          </legend>
-          {interviewModalities.map((option) => (
-            <label class={cardClass}>
-              <input
-                type="radio"
-                name="interview_modality"
-                value={option.value}
-                data-quiz-required="1"
-                checked
-                class="mt-1 h-4 w-4 shrink-0 cursor-pointer text-brand-blue focus:ring-brand-blue"
-              />
-              <span class="flex flex-col gap-0.5">
-                <span class="text-base md:text-lg font-bold text-[#3d1d0e]">{option.label}</span>
-                <span class="text-sm md:text-base font-medium text-gray-500">{option.hint}</span>
-              </span>
-            </label>
-          ))}
         </fieldset>
 
         <div id="careers-availability-wrapper" class="flex flex-col gap-2">
@@ -1354,7 +1324,6 @@ const errorClass =
       fields: [
         { name: "power_backup", label: "Backup power source", type: "radio" },
         { name: "internet_backup", label: "Backup internet connection", type: "radio" },
-        { name: "interview_modality", label: "Preferred modality", type: "radio" },
         { name: "availability", label: "Time availability" },
       ],
     },
@@ -1459,7 +1428,6 @@ const errorClass =
       }
     };
     const whatsappCode = form.querySelector("#careers-whatsapp-code") as HTMLSelectElement;
-    const availabilityWrapper = document.getElementById("careers-availability-wrapper") as HTMLElement;
     const availabilityInput = form.querySelector("#careers-availability") as HTMLInputElement;
     const referralSelect = form.querySelector("#careers-referral") as HTMLSelectElement;
     const referralOtherWrapper = document.getElementById("careers-referral-other-wrapper") as HTMLElement;
@@ -1876,15 +1844,10 @@ const errorClass =
       }
 
       if (step === 6) {
-        const modality =
-          container.querySelector<HTMLInputElement>('input[name="interview_modality"]:checked')
-            ?.value || "";
-        if (modality && modality !== "Already completed") {
-          if (!availabilityInput.value.trim()) {
-            availabilityInput.focus();
-            setError(step, "Please share your time availability.");
-            return false;
-          }
+        if (!availabilityInput.value.trim()) {
+          availabilityInput.focus();
+          setError(step, "Please share your time availability.");
+          return false;
         }
       }
 
@@ -1907,16 +1870,6 @@ const errorClass =
       const isOther = referralSelect?.value === "other";
       referralOtherWrapper.classList.toggle("hidden", !isOther);
       if (!isOther && referralOtherInput) referralOtherInput.value = "";
-    };
-
-    const toggleAvailability = () => {
-      if (!availabilityWrapper) return;
-      const modality =
-        form.querySelector<HTMLInputElement>('input[name="interview_modality"]:checked')?.value ||
-        "";
-      const hidden = modality === "Already completed";
-      availabilityWrapper.classList.toggle("hidden", hidden);
-      if (hidden) availabilityInput.value = "";
     };
 
     nextBtn?.addEventListener("click", () => {
@@ -1942,10 +1895,6 @@ const errorClass =
 
     form.querySelectorAll<HTMLTextAreaElement>("textarea[data-minlength]").forEach((textarea) => {
       textarea.addEventListener("input", updateCounters);
-    });
-
-    form.querySelectorAll<HTMLInputElement>('input[name="interview_modality"]').forEach((radio) => {
-      radio.addEventListener("change", toggleAvailability);
     });
 
     const toggleRoleOther = () => {
@@ -2125,7 +2074,6 @@ const errorClass =
         showCareersPopup("careers-popup-success");
         form.reset();
         updateCounters();
-        toggleAvailability();
         toggleReferralOther();
         toggleRoleOther();
         toggleSpanishVoice();
@@ -2149,7 +2097,6 @@ const errorClass =
     }
 
     updateCounters();
-    toggleAvailability();
     toggleReferralOther();
     toggleRoleOther();
     toggleSpanishVoice();
