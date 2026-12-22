@@ -659,28 +659,6 @@ const errorClass =
 
         <fieldset class="flex flex-col gap-3">
           <legend class={`${labelClass} mb-1`}>
-            Relevant previous experience / QA? <span class="text-[#FF6B4A]">*</span>
-          </legend>
-          <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
-            {
-              ["Yes", "No"].map((option) => (
-                <label class={cardClass}>
-                  <input
-                    type="radio"
-                    name="relevant_experience"
-                    value={option}
-                    data-quiz-required="1"
-                    class="mt-1 h-4 w-4 shrink-0 cursor-pointer text-brand-blue focus:ring-brand-blue"
-                  />
-                  <span class="text-base md:text-lg font-bold text-[#3d1d0e]">{option}</span>
-                </label>
-              ))
-            }
-          </div>
-        </fieldset>
-
-        <fieldset class="flex flex-col gap-3">
-          <legend class={`${labelClass} mb-1`}>
             Language / key skill self-assessment <span class="text-[#FF6B4A]">*</span>
           </legend>
           <p class="text-xs md:text-sm font-medium text-gray-400">
@@ -1264,7 +1242,6 @@ const errorClass =
       step: 4,
       fields: [
         { name: "experience_years", label: "Years of experience" },
-        { name: "relevant_experience", label: "Relevant experience / QA", type: "radio" },
         { name: "skill_self_assessment", label: "Language / key skill", type: "radio" },
         { name: "current_company_role", label: "Current / most recent role" },
         { name: "currently_working", label: "Currently working", type: "radio" },
