@@ -1935,6 +1935,29 @@ const errorClass =
       }
     };
 
+    const detectCountryFromBrowser = () => {
+      if (!countrySelect || countrySelect.value) return;
+      const availableCountries = new Set(
+        Array.from(countrySelect.options)
+          .map((option) => option.value)
+          .filter(Boolean),
+      );
+      const locales = [navigator.language, ...(navigator.languages || [])].filter(Boolean);
+      for (const locale of locales) {
+        const parts = locale.split(/[-_]/);
+        const region = parts
+          .slice(1)
+          .reverse()
+          .find((part) => /^[A-Za-z]{2}$/.test(part))
+          ?.toUpperCase();
+        if (region && availableCountries.has(region)) {
+          countrySelect.value = region;
+          syncWhatsappCountryCode();
+          return;
+        }
+      }
+    };
+
     countrySelect?.addEventListener("change", syncWhatsappCountryCode);
 
     referralSelect?.addEventListener("change", toggleReferralOther);
@@ -2114,6 +2137,7 @@ const errorClass =
     toggleReferralOther();
     toggleRoleOther();
     toggleSpanishVoice();
+    detectCountryFromBrowser();
     syncWhatsappCountryCode();
     setCvState("idle");
     showStep(1, false);
