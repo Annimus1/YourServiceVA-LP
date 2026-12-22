@@ -1,5 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import { serviceSchema, faqSchema } from '../../lib/schema';
 import Hero from '../../components/Common/Hero.astro';
 import TrustedBy from '../../components/Common/TrustedBy.astro';
 import GenericSection from '../../components/Common/GenericSection.astro';
@@ -86,7 +87,19 @@ const FAQs = {
 }
 ---
 
-<Layout title="B2B Lead Generation Services | Your Service VA">
+<Layout
+  title="B2B Lead Generation Services | Your Service VA"
+  description="Build a stronger B2B pipeline with remote lead generation specialists for prospect research, list building, cold outreach, and appointment setting."
+  schema={[
+    serviceSchema({
+      name: "B2B Lead Generation Services",
+      serviceType: "Lead Generation Outsourcing",
+      description: "Build a stronger B2B pipeline with remote lead generation specialists for prospect research, list building, cold outreach, and appointment setting.",
+      path: "/services/lead-generation/",
+    }),
+    faqSchema(FAQs),
+  ]}
+>
   <Hero heroData={heroData} >
     
     <div class="absolute -top-14.5 right-44 md:-top-12 md:right-30 sm:right-4 bg-white/95 backdrop-blur-sm rounded-xl p-3 shadow-xl border border-gray-100 z-20 md:flex flex-col gap-2 min-w-40 sm:min-w-47.5 animate-bounce-slow">

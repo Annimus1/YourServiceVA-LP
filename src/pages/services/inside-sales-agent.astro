@@ -1,5 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import { serviceSchema, faqSchema } from '../../lib/schema';
 import Hero from '../../components/Common/Hero.astro';
 import TrustedBy from '../../components/Common/TrustedBy.astro';
 import GenericSection from '../../components/Common/GenericSection.astro';
@@ -98,7 +99,19 @@ const FAQs = {
 }
 ---
 
-<Layout title="Dedicated Inside Sales Agents (ISAs) | Your Service VA">
+<Layout
+  title="Dedicated Inside Sales Agents (ISAs) | Your Service VA"
+  description="Scale outbound sales with dedicated Inside Sales Agents for cold calling, lead qualification, CRM updates, and appointment setting."
+  schema={[
+    serviceSchema({
+      name: "Inside Sales Agent Services",
+      serviceType: "Inside Sales Outsourcing",
+      description: "Scale outbound sales with dedicated Inside Sales Agents for cold calling, lead qualification, CRM updates, and appointment setting.",
+      path: "/services/inside-sales-agent/",
+    }),
+    faqSchema(FAQs),
+  ]}
+>
   
   <Hero heroData={heroData}>
     <div class="absolute w-full h-full min-h-87.5 md:min-h-112.5 lg:min-h-125">

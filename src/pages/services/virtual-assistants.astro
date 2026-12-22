@@ -1,5 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import { serviceSchema, faqSchema } from '../../lib/schema';
 import Hero from '../../components/Common/Hero.astro';
 import TrustedBy from '../../components/Common/TrustedBy.astro';
 import GenericSection from '../../components/Common/GenericSection.astro';
@@ -72,7 +73,19 @@ const FAQs = {
 }
 ---
 
-<Layout title="Virtual Assistant Services for Growing Teams | Your Service VA">
+<Layout
+  title="Virtual Assistant Services for Growing Teams | Your Service VA"
+  description="Hire a dedicated virtual assistant for admin, inbox management, scheduling, customer support, sales follow-up, and day-to-day operations."
+  schema={[
+    serviceSchema({
+      name: "Virtual Assistant Services",
+      serviceType: "Virtual Assistant Outsourcing",
+      description: "Hire a dedicated virtual assistant for admin, inbox management, scheduling, customer support, sales follow-up, and day-to-day operations.",
+      path: "/services/virtual-assistants/",
+    }),
+    faqSchema(FAQs),
+  ]}
+>
   <Hero heroData={heroData} >
     <div class="absolute top-0 md:top-8  right-44 md:-right-20 sm:right-4 bg-brand-dark-blue backdrop-blur-sm rounded-xl p-3 shadow-xl border border-gray-600 z-20 md:flex flex-col gap-2 min-w-40 sm:min-w-47.5 animate-bounce-slow">
       <div class="flex items-center justify-between text-xs md:text-lg font-bold text-gray-100">
