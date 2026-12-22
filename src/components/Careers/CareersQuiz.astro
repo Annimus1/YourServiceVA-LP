@@ -281,7 +281,7 @@ const referralSources = [
   { value: "instagram", label: "Instagram" },
   { value: "tiktok", label: "TikTok" },
   { value: "referral", label: "Referral from a friend" },
-  { value: "job-board", label: "Job board" },
+  { value: "internal-hr", label: "Internal HR" },
   { value: "other", label: "Other" },
 ];
 
@@ -303,6 +303,7 @@ const roles = [
   { value: "Cold Caller", label: "Cold Caller" },
   { value: "Sales Representative", label: "Sales Representative" },
   { value: "Inside Sales Agent", label: "Inside Sales Agent" },
+  { value: "Closer", label: "Closer" },
   { value: "Appointment Setter", label: "Appointment Setter" },
   { value: "Lead Generation Specialist", label: "Lead Generation Specialist" },
   { value: "Customer Service Representative", label: "Customer Service Representative" },
@@ -429,6 +430,20 @@ const errorClass =
             <option value="">Select an option</option>
             {referralSources.map((option) => <option value={option.value}>{option.label}</option>)}
           </select>
+        </div>
+
+        <div id="careers-referral-other-wrapper" class="hidden flex-col gap-2">
+          <label for="careers-referral-other" class={labelClass}>
+            Source / recruiter <span class="text-[#FF6B4A]">*</span>
+          </label>
+          <input
+            type="text"
+            id="careers-referral-other"
+            name="referral_source_other"
+            autocomplete="off"
+            placeholder="e.g. Recruiter name or source"
+            class={inputClass}
+          />
         </div>
 
         <fieldset class="flex flex-col gap-3">
@@ -569,19 +584,43 @@ const errorClass =
 
       <!-- Step 3: Role & context -->
       <div class="quiz-step hidden flex-col gap-5" data-quiz-step="3">
-        <div class="flex flex-col gap-2">
-          <label for="careers-role" class={labelClass}>
+        <fieldset class="flex flex-col gap-3">
+          <legend class={`${labelClass} mb-1`}>
             Role or position of interest <span class="text-[#FF6B4A]">*</span>
+          </legend>
+          <p class="text-xs md:text-sm font-medium text-gray-400">
+            Select all roles you are interested in.
+          </p>
+          <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+            {
+              roles.map((role) => (
+                <label class={cardClass}>
+                  <input
+                    type="checkbox"
+                    name="role_interest"
+                    value={role.value}
+                    data-quiz-required="1"
+                    class="mt-1 h-4 w-4 shrink-0 cursor-pointer rounded text-brand-blue focus:ring-brand-blue"
+                  />
+                  <span class="text-base md:text-lg font-bold text-[#3d1d0e]">{role.label}</span>
+                </label>
+              ))
+            }
+          </div>
+        </fieldset>
+
+        <div id="careers-role-other-wrapper" class="hidden flex-col gap-2">
+          <label for="careers-role-other" class={labelClass}>
+            Other role <span class="text-[#FF6B4A]">*</span>
           </label>
-          <select
-            id="careers-role"
-            name="role_interest"
-            data-quiz-required="1"
-            class={selectClass}
-          >
-            <option value="">Select a role</option>
-            {roles.map((role) => <option value={role.value}>{role.label}</option>)}
-          </select>
+          <input
+            type="text"
+            id="careers-role-other"
+            name="role_interest_other"
+            autocomplete="off"
+            placeholder="Type the role you are interested in"
+            class={inputClass}
+          />
         </div>
 
         <div class="flex flex-col gap-2">
@@ -1163,12 +1202,13 @@ const errorClass =
     9: "Review & submit",
   };
 
-  type FieldType = "text" | "radio" | "file" | "whatsapp" | "compensation";
+  type FieldType = "text" | "radio" | "checkbox" | "file" | "whatsapp" | "compensation";
 
   interface ReviewField {
     name: string;
     label: string;
     type?: FieldType;
+    dependsOn?: { name: string; value: string };
   }
 
   interface ReviewSection {
@@ -1184,6 +1224,11 @@ const errorClass =
       fields: [
         { name: "full_name", label: "Full name" },
         { name: "referral_source", label: "How did you hear about us?" },
+        {
+          name: "referral_source_other",
+          label: "Source / recruiter",
+          dependsOn: { name: "referral_source", value: "other" },
+        },
         { name: "gender", label: "Gender", type: "radio" },
         { name: "education_level", label: "Education level", type: "radio" },
       ],
@@ -1202,7 +1247,12 @@ const errorClass =
       title: "Role & context",
       step: 3,
       fields: [
-        { name: "role_interest", label: "Role of interest" },
+        { name: "role_interest", label: "Roles of interest", type: "checkbox" },
+        {
+          name: "role_interest_other",
+          label: "Other role",
+          dependsOn: { name: "role_interest", value: "Other" },
+        },
         { name: "work_modality", label: "Work modality" },
       ],
     },
@@ -1287,6 +1337,12 @@ const errorClass =
     const whatsappCode = form.querySelector("#careers-whatsapp-code") as HTMLSelectElement;
     const availabilityWrapper = document.getElementById("careers-availability-wrapper") as HTMLElement;
     const availabilityInput = form.querySelector("#careers-availability") as HTMLInputElement;
+    const referralSelect = form.querySelector("#careers-referral") as HTMLSelectElement;
+    const referralOtherWrapper = document.getElementById("careers-referral-other-wrapper") as HTMLElement;
+    const referralOtherInput = form.querySelector("#careers-referral-other") as HTMLInputElement;
+    const roleOtherWrapper = document.getElementById("careers-role-other-wrapper") as HTMLElement;
+    const roleOtherInput = form.querySelector("#careers-role-other") as HTMLInputElement;
+    const roleInterestInputs = form.querySelectorAll<HTMLInputElement>('input[name="role_interest"]');
     const stepperContainer = document.getElementById("careers-stepper") as HTMLElement;
 
     let currentStep = 1;
@@ -1427,6 +1483,12 @@ const errorClass =
         const checked = form.querySelector<HTMLInputElement>(`input[name="${field.name}"]:checked`);
         return checked?.value || "";
       }
+      if (field.type === "checkbox") {
+        const checked = Array.from(
+          form.querySelectorAll<HTMLInputElement>(`input[name="${field.name}"]:checked`),
+        );
+        return checked.map((item) => item.value).join(", ");
+      }
       const element = form.querySelector<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>(
         `[name="${field.name}"]`,
       );
@@ -1467,6 +1529,20 @@ const errorClass =
         list.className = "flex flex-col divide-y divide-gray-200/70";
 
         section.fields.forEach((field) => {
+          if (field.dependsOn) {
+            const dependencies = Array.from(
+              form.querySelectorAll<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>(
+                `[name="${field.dependsOn.name}"]`,
+              ),
+            );
+            const matches = dependencies.some((dependency) => {
+              if (dependency instanceof HTMLInputElement && (dependency.type === "checkbox" || dependency.type === "radio")) {
+                return dependency.checked && dependency.value === field.dependsOn!.value;
+              }
+              return dependency.value === field.dependsOn!.value;
+            });
+            if (!matches) return;
+          }
           const row = document.createElement("div");
           row.className = "flex flex-col gap-0.5 py-2 first:pt-0 last:pb-0";
 
@@ -1525,8 +1601,24 @@ const errorClass =
       );
 
       const handledRadioGroups = new Set<string>();
+      const handledCheckboxGroups = new Set<string>();
 
       for (const field of requiredFields) {
+        if (field instanceof HTMLInputElement && field.type === "checkbox") {
+          if (handledCheckboxGroups.has(field.name)) continue;
+          handledCheckboxGroups.add(field.name);
+
+          const checked = container.querySelectorAll<HTMLInputElement>(
+            `input[name="${field.name}"]:checked`,
+          );
+          if (checked.length === 0) {
+            field.focus();
+            setError(step, "Please select at least one option to continue.");
+            return false;
+          }
+          continue;
+        }
+
         if (field instanceof HTMLInputElement && field.type === "radio") {
           if (handledRadioGroups.has(field.name)) continue;
           handledRadioGroups.add(field.name);
@@ -1558,6 +1650,28 @@ const errorClass =
         if (minLength && value.length < minLength) {
           field.focus();
           setError(step, `Please write at least ${minLength} characters.`);
+          return false;
+        }
+      }
+
+      if (step === 1) {
+        if (referralSelect?.value === "other") {
+          const other = (referralOtherInput?.value || "").trim();
+          if (!other) {
+            referralOtherInput?.focus();
+            setError(step, "Please type the name of the source or recruiter.");
+            return false;
+          }
+        }
+      }
+
+      if (step === 3) {
+        const otherRoleSelected = Array.from(roleInterestInputs).some(
+          (input) => input.checked && input.value === "Other",
+        );
+        if (otherRoleSelected && !(roleOtherInput?.value || "").trim()) {
+          roleOtherInput?.focus();
+          setError(step, "Please type the role you are interested in.");
           return false;
         }
       }
@@ -1619,6 +1733,13 @@ const errorClass =
       });
     };
 
+    const toggleReferralOther = () => {
+      if (!referralOtherWrapper) return;
+      const isOther = referralSelect?.value === "other";
+      referralOtherWrapper.classList.toggle("hidden", !isOther);
+      if (!isOther && referralOtherInput) referralOtherInput.value = "";
+    };
+
     const toggleAvailability = () => {
       if (!availabilityWrapper) return;
       const modality =
@@ -1658,6 +1779,21 @@ const errorClass =
       radio.addEventListener("change", toggleAvailability);
     });
 
+    const toggleRoleOther = () => {
+      if (!roleOtherWrapper) return;
+      const isOther = Array.from(roleInterestInputs).some(
+        (input) => input.checked && input.value === "Other",
+      );
+      roleOtherWrapper.classList.toggle("hidden", !isOther);
+      if (!isOther && roleOtherInput) roleOtherInput.value = "";
+    };
+
+    roleInterestInputs.forEach((input) => {
+      input.addEventListener("change", toggleRoleOther);
+    });
+
+    referralSelect?.addEventListener("change", toggleReferralOther);
+
     fileInput?.addEventListener("change", () => {
       const file = fileInput.files && fileInput.files[0];
       if (fileNameText) {
@@ -1678,6 +1814,7 @@ const errorClass =
     const buildPayload = () => {
       const payload: Record<string, unknown> = {};
       const radioHandled = new Set<string>();
+      const checkboxHandled = new Set<string>();
 
       form.querySelectorAll<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>(
         "[name]",
@@ -1686,6 +1823,15 @@ const errorClass =
         if (!name || name.startsWith("_")) return;
 
         if (field instanceof HTMLInputElement) {
+          if (field.type === "checkbox") {
+            if (checkboxHandled.has(name)) return;
+            checkboxHandled.add(name);
+            const checked = Array.from(
+              form.querySelectorAll<HTMLInputElement>(`input[name="${name}"]:checked`),
+            );
+            payload[name] = checked.map((item) => item.value).join(", ");
+            return;
+          }
           if (field.type === "radio") {
             if (radioHandled.has(name)) return;
             radioHandled.add(name);
@@ -1769,6 +1915,8 @@ const errorClass =
         form.reset();
         updateCounters();
         toggleAvailability();
+        toggleReferralOther();
+        toggleRoleOther();
         if (fileNameText) {
           fileNameText.textContent = "Click to upload or drag & drop";
           fileNameText.classList.remove("text-brand-green");
@@ -1792,6 +1940,8 @@ const errorClass =
 
     updateCounters();
     toggleAvailability();
+    toggleReferralOther();
+    toggleRoleOther();
     showStep(1, false);
   }
 
